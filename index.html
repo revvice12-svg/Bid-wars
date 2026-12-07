@@ -69,44 +69,193 @@ button.p{animation:pl 1.8s ease-in-out infinite}@keyframes pl{50%{transform:scal
 .au-iten{border-left-width:4px;border-left-style:solid;padding-left:8px;margin:3px 0}
 .au-iten.myst{border-left-style:dashed;opacity:.8}
 #sp{position:fixed;inset:0;z-index:99;background:radial-gradient(circle at 50% 42%,#1d1710,#050403 72%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px;color:#fff;animation:fi .3s;text-align:center;overflow:hidden}
-#sp .sp-title{font-size:22px;font-weight:700;text-shadow:0 0 22px var(--ac)}
-#sp .sp-sub{opacity:.72;font-size:13px}
-.sp-wrap{position:relative;width:min(640px,96vw)}
+#sp .sp-title{font-size:22px;font-weight:700;text-shadow:0 0 22px var(--ac);position:relative;z-index:2}
+#sp .sp-sub{opacity:.72;font-size:13px;position:relative;z-index:2}
+.sp-wrap{position:relative;width:min(640px,96vw);z-index:2}
 .sp-view{position:relative;overflow:hidden;border:3px solid #fbbf24;border-radius:14px;background:#0b0907;height:152px;box-shadow:0 0 30px #000 inset,0 0 26px rgba(251,191,36,.28)}
 .sp-strip{display:flex;gap:10px;padding:17px 0;will-change:transform}
-.sp-card{flex:none;width:108px;height:112px;border-radius:10px;border:3px solid;background:#17130e;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:6px;text-align:center;transition:box-shadow .3s,transform .3s}
+.sp-card{flex:none;width:108px;height:112px;border-radius:10px;border:3px solid;background:#17130e;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px;text-align:center;transition:box-shadow .3s,transform .3s}
 .sp-card b{font-size:11.5px;line-height:1.15;word-break:break-word;max-width:100%}
 .sp-card .rar{font-size:9.5px;font-weight:700;letter-spacing:.5px}
+.sp-card .mut-tag{font-size:8.5px;color:#fbbf24;font-weight:700;line-height:1.1}
 .sp-card.win{transform:scale(1.07)}
 .sp-fade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#0b0907,transparent 16%,transparent 84%,#0b0907);z-index:2}
 .sp-marker{position:absolute;left:50%;top:0;bottom:0;width:3px;background:#fbbf24;box-shadow:0 0 16px #fbbf24;transform:translateX(-50%);z-index:3}
 .sp-marker:before{content:"";position:absolute;left:50%;top:-1px;transform:translateX(-50%);border:8px solid transparent;border-top-color:#fbbf24}
 .sp-marker:after{content:"";position:absolute;left:50%;bottom:-1px;transform:translateX(-50%);border:8px solid transparent;border-bottom-color:#fbbf24}
-</style></head><body><div class="w">
-<div class="top"><h1><span class="hm">🔨</span> Bid Wars <span class="mu">v12+</span></h1><div class="money" id="m"></div></div>
+#spres{position:relative;z-index:2}
+#spskip{position:relative;z-index:2}
+#menu-view{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 20px;text-align:center}
+.menu-hero{margin-bottom:40px}
+.menu-logo{font-size:96px;line-height:1;animation:fl2 3s ease-in-out infinite;filter:drop-shadow(0 4px 8px rgba(0,0,0,.15))}
+.menu-hero h1{margin:16px 0 4px;font-size:48px;font-weight:700;letter-spacing:-1px;color:var(--tx);text-shadow:3px 3px 0 var(--ac)}
+.menu-sub{font-size:14px;color:var(--mu);font-weight:600;letter-spacing:1px;text-transform:uppercase}
+.menu-buttons{display:flex;flex-direction:column;gap:14px;width:100%;max-width:340px}
+.menu-buttons button{font-size:18px;padding:16px 20px;border-radius:14px;font-weight:700;letter-spacing:.5px}
+.menu-buttons button.primary{background:var(--ac);color:#fff;border-color:var(--ac);box-shadow:0 6px 0 var(--ink),0 8px 20px rgba(180,83,9,.3);font-size:20px;padding:20px}
+.menu-buttons button.primary:hover:not(:disabled){box-shadow:0 8px 0 var(--ink),0 12px 28px rgba(180,83,9,.4)}
+.menu-buttons button.primary:active:not(:disabled){transform:translateY(4px);box-shadow:0 2px 0 var(--ink)}
+.menu-buttons button:disabled{opacity:.5;cursor:not-allowed;background:var(--card)}
+.menu-buttons button .badge{font-size:11px;padding:2px 8px;background:rgba(255,255,255,.2);border-radius:6px;margin-left:8px;font-weight:600;vertical-align:middle}
+.menu-buttons button:disabled .badge{background:var(--bd);color:var(--mu)}
+.menu-footer{position:fixed;bottom:20px;left:0;right:0;text-align:center;pointer-events:none}
+.menu-stats{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:20px;font-size:13px;color:var(--mu)}
+.menu-stats span{display:inline-flex;align-items:center;gap:6px}
+.menu-stats b{color:var(--tx);font-weight:700}
+.menu-icon-btn{width:38px;height:38px;padding:0!important;display:inline-flex;align-items:center;justify-content:center;font-size:18px;border-radius:50%;line-height:1}
+.hdr-actions{display:flex;gap:8px;align-items:center}
+.bm-card{background:linear-gradient(135deg,#1a1520,#2a1a30);color:#fff;border-color:#4a2a5a}
+.bm-card .mu{color:#c0a0d0}
+.bm-card b{color:#fff}
+.cons-card{background:linear-gradient(135deg,#1a1a1a,#2a2a2a);color:#fff;border-color:#3a3a3a}
+.cons-card .mu{color:#a0a0a0}
+</style></head><body>
+
+<div id="menu-view">
+  <div class="menu-hero">
+    <div class="menu-logo">🔨</div>
+    <h1>Bid Wars</h1>
+    <div class="menu-sub">Auction Adventure · v15</div>
+  </div>
+  <div class="menu-buttons">
+    <button class="primary" onclick="showGame()">▶ Play</button>
+    <button onclick="showCodes()">🎁 Codes</button>
+    <button disabled>⚙️ Settings <span class="badge">COMING SOON</span></button>
+  </div>
+  <div class="menu-stats" id="menu-stats"></div>
+  <div class="menu-footer mu">Made for collectors · Play responsibly</div>
+</div>
+
+<div class="w" id="game-view" style="display:none">
+<div class="top">
+  <h1><span class="hm">🔨</span> Bid Wars <span class="mu">v15</span></h1>
+  <div class="hdr-actions">
+    <div class="money" id="m"></div>
+    <button class="menu-icon-btn" onclick="showMenu()" title="Menu">☰</button>
+  </div>
+</div>
 <div class="mu" id="sub"></div>
 <div class="tabs" id="tabs"></div>
 <div id="v"></div>
 </div>
-<script>
-/* ===== RARITIES (extended to 11) ===== */
-const R=[
-  ["Common",40,"#9ca3af"],
-  ["Uncommon",120,"#4ade80"],
-  ["Rare",400,"#60a5fa"],
-  ["Epic",1400,"#c084fc"],
-  ["Legendary",5000,"#f59e0b"],
-  ["Mythical",18000,"#f472b6"],
-  ["Ultimate",70000,"#22d3ee"],
-  ["ULTRA",300000,"#ef4444"],
-  ["Omega",1000000,"#a855f7"],
-  ["Primordial",4000000,"#f43f5e"],
-  ["Transcendent",15000000,"#fbbf24"]
-];
 
+<script>
+/* ============ SFX ============ */
+const SFX=(()=>{
+  let ctx=null;
+  const getCtx=()=>{if(!ctx){try{ctx=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(ctx&&ctx.state==='suspended')ctx.resume();return ctx};
+  function tone(freq,dur,type='sine',gain=0.15,delay=0,slideTo=null){
+    const c=getCtx();if(!c)return;
+    try{const o=c.createOscillator(),g=c.createGain(),t=c.currentTime+delay;
+      o.type=type;o.frequency.setValueAtTime(freq,t);
+      if(slideTo)o.frequency.exponentialRampToValueAtTime(Math.max(1,slideTo),t+dur);
+      g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(gain,t+0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+      o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+dur+0.05)}catch(e){}
+  }
+  function noise(dur,gain=0.2,filterFreq=1000,delay=0,q=0.8){
+    const c=getCtx();if(!c)return;
+    try{const len=Math.floor(c.sampleRate*dur);const buf=c.createBuffer(1,len,c.sampleRate);
+      const d=buf.getChannelData(0);for(let i=0;i<len;i++)d[i]=Math.random()*2-1;
+      const src=c.createBufferSource();src.buffer=buf;
+      const f=c.createBiquadFilter();f.type='bandpass';f.frequency.value=filterFreq;f.Q.value=q;
+      const g=c.createGain(),t=c.currentTime+delay;
+      g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(gain,t+0.05);
+      g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+      src.connect(f);f.connect(g);g.connect(c.destination);src.start(t);src.stop(t+dur+0.05)}catch(e){}
+  }
+  return {
+    omega(){tone(55,2.5,'sine',.18);tone(82.5,2.2,'sine',.12,.1);tone(110,2,'triangle',.08,.15);[440,554,659,880].forEach((f,i)=>tone(f,1.4,'sine',.05,.3+i*.12,f*1.5));noise(1.8,.1,800)},
+    primordial(){noise(2,.18,400,0,.7);noise(1.5,.1,2500,.05,.5);noise(1,.15,1500,.4,.6);tone(65,1.8,'sawtooth',.1,0,40);tone(130,1.2,'sawtooth',.08,.2,80);[220,330,440].forEach((f,i)=>tone(f,1,'triangle',.05,.5+i*.15))},
+    transcendent(){[261.63,329.63,392,523.25,659.25,783.99].forEach((f,i)=>{tone(f,3,'sine',.08,i*.06);tone(f*2,2,'sine',.03,i*.06)});tone(1046.5,1.8,'sine',.06,.4);tone(1318.5,1.5,'sine',.05,.6);tone(1568,1.2,'triangle',.04,.8);noise(2.5,.06,4000,.1,.3)},
+    artifact(){tone(80,1.5,'sawtooth',.15,0,30);tone(55,3,'sine',.15,0);tone(110,2.8,'sine',.1,.05);tone(220,2.5,'triangle',.07,.1);[261.63,329.63,392,523.25,659.25,783.99,1046.5].forEach((f,i)=>{tone(f,3.5,'sine',.06,.3+i*.08);tone(f*2,2.5,'sine',.025,.3+i*.08)});tone(2093,2,'sine',.04,1);tone(2637,1.5,'sine',.03,1.3);noise(2.5,.12,1500,0,.6);noise(1.5,.08,6000,.4,.4);noise(1,.1,300,1.5,.8)},
+    flame(){noise(2.5,.2,400,0,.7);noise(1.8,.12,2500,.1,.5);tone(65,1.8,'sawtooth',.1,0,40);tone(130,1.2,'sawtooth',.08,.2,80);[220,330,440].forEach((f,i)=>tone(f,1,'triangle',.05,.5+i*.15))},
+    wind(){noise(2.8,.18,3000,0,.4);noise(2.2,.12,5000,.1,.3);tone(400,1.5,'sine',.04,0,800);tone(600,1.2,'sine',.03,.3,1200);[800,1000,1200].forEach((f,i)=>tone(f,.8,'sine',.02,.4+i*.2,f*1.5))},
+    earth(){noise(2.5,.25,200,0,.9);tone(45,2.5,'sawtooth',.15,0,30);tone(90,2,'triangle',.1,0,60);[80,120,160].forEach((f,i)=>tone(f,1.5,'triangle',.05,.2+i*.2))},
+    water(){noise(2.8,.15,800,0,.6);noise(2,.1,2000,.3,.5);tone(150,2,'sine',.06,0,100);[300,400,500].forEach((f,i)=>tone(f,1.2,'sine',.03,.2+i*.2,f*.8))},
+    masterElement(){noise(1.5,.15,400,0,.7);noise(1.5,.12,3000,.3,.4);tone(50,2,'sawtooth',.12,.2,35);noise(1.5,.1,800,.5,.6);[261,329,392,523,659,783].forEach((f,i)=>{tone(f,2.5,'sine',.07,.3+i*.1);tone(f*2,1.8,'sine',.03,.3+i*.1)});noise(3,.1,4000,.2,.3)},
+    dawnNight(){tone(40,2.5,'sawtooth',.15,0,25);noise(2.5,.2,200,0,.8);[261,329,392,523].forEach((f,i)=>{tone(f,2,'sine',.06,1+i*.15);tone(f*2,1.5,'sine',.03,1+i*.15)});noise(2,.08,3000,1.5,.4)},
+    dawnMorning(){[261,329,392,523,659,783,1046].forEach((f,i)=>{tone(f,3,'sine',.07,i*.12);tone(f*2,2,'sine',.03,i*.12)});noise(2.5,.06,5000,.3,.3)}
+  };
+})();
+
+/* ============ VFX ============ */
+function vfx(kind,parent){
+  const container=parent||document.body;
+  if(getComputedStyle(container).position==='static')container.style.position='relative';
+  const rect=container.getBoundingClientRect();
+  const W=rect.width||window.innerWidth,H=rect.height||window.innerHeight;
+  const dpr=window.devicePixelRatio||1;
+  const canvas=document.createElement('canvas');
+  canvas.style.cssText='position:absolute;inset:0;pointer-events:none;z-index:0;width:100%;height:100%';
+  canvas.width=W*dpr;canvas.height=H*dpr;
+  container.insertBefore(canvas,container.firstChild);
+  const ctx=canvas.getContext('2d');ctx.scale(dpr,dpr);
+  const cx=W/2,cy=H/2,t0=performance.now();
+  const isLong=kind==='artifact'||kind==='master_element'||kind==='dawn_night'||kind==='dawn_morning';
+  const dur=isLong?4500:(kind==='transcendent'?3500:3000);
+  const state={particles:[],beams:[],flames:[],spirals:[],windStreaks:[],rocks:[],drops:[]};
+  const palettes={
+    omega:['#a855f7','#c084fc','#7e22ce','#e9d5ff','#8b5cf6','#ddd6fe'],primordial:['#f43f5e','#ef4444','#f97316','#fbbf24','#dc2626','#fecaca'],transcendent:['#fbbf24','#fde047','#ffffff','#f59e0b','#fef3c7','#fcd34d'],
+    artifact:['#fbbf24','#22d3ee','#a855f7','#f43f5e','#ffffff','#4ade80','#f472b6'],flame:['#ff4400','#ff6600','#ffaa00','#ffdd00','#ff8800','#ffcc44'],wind:['#88ddff','#aaefff','#ffffff','#44ccff','#ddffff','#66ddff'],
+    earth:['#8b5a2b','#a67c52','#6b4423','#9b8360','#554433','#b89968'],water:['#0088ff','#00aaff','#00ccff','#44ddff','#88eeff','#aaddff'],
+    master_element:['#ff4400','#88ddff','#8b5a2b','#0088ff','#ffffff','#ffaa00','#aaddff','#a67c52'],
+    dawn_night:['#1a0033','#330066','#663399','#aa88ff','#ff8866','#ffaa44','#ffdd88'],
+    dawn_morning:['#ff88aa','#ffaa88','#ffcc66','#ffdd44','#ffec99','#ffffff','#ffaa55']
+  };
+  const pal=palettes[kind]||palettes.omega;
+  if(kind==='omega'||kind==='artifact')for(let i=0;i<140;i++)state.spirals.push({a:Math.random()*Math.PI*2,r:40+Math.random()*80,speed:0.006+Math.random()*0.014,growth:0.6+Math.random()*0.8,size:1.5+Math.random()*2.5,color:palettes.omega[Math.floor(Math.random()*palettes.omega.length)],life:1,decay:0.003+Math.random()*0.003});
+  if(kind==='primordial'||kind==='artifact'||kind==='flame'||kind==='master_element')for(let i=0;i<130;i++)state.flames.push({x:Math.random()*W,y:H+Math.random()*120,vx:(Math.random()-.5)*2,vy:-3-Math.random()*5,size:4+Math.random()*10,color:palettes.flame[Math.floor(Math.random()*palettes.flame.length)],life:1,decay:0.005+Math.random()*0.005});
+  if(kind==='wind'||kind==='master_element')for(let i=0;i<70;i++)state.windStreaks.push({x:-100+Math.random()*W*1.5,y:Math.random()*H,len:40+Math.random()*140,speed:8+Math.random()*8,thickness:1+Math.random()*3,color:palettes.wind[Math.floor(Math.random()*palettes.wind.length)],life:1,decay:0.008+Math.random()*0.006});
+  if(kind==='earth'||kind==='master_element')for(let i=0;i<90;i++)state.rocks.push({x:Math.random()*W,y:H+Math.random()*100,vx:(Math.random()-.5)*1,vy:-1-Math.random()*2,size:3+Math.random()*8,rot:Math.random()*Math.PI*2,rotSpeed:(Math.random()-.5)*.05,color:palettes.earth[Math.floor(Math.random()*palettes.earth.length)],life:1,decay:0.004+Math.random()*0.004});
+  if(kind==='water'||kind==='master_element')for(let i=0;i<110;i++)state.drops.push({x:Math.random()*W,y:-50-Math.random()*200,vx:(Math.random()-.5)*.5,vy:3+Math.random()*4,size:3+Math.random()*5,color:palettes.water[Math.floor(Math.random()*palettes.water.length)],life:1,decay:0.006+Math.random()*0.005});
+  if(kind==='transcendent'||kind==='artifact')for(let i=0;i<9;i++)state.beams.push({x:(i+.5)/9*W+(Math.random()-.5)*30,width:18+Math.random()*50,life:1,decay:0.004+Math.random()*0.003,delay:Math.random()*0.4});
+  const burstCount=isLong?220:150;
+  for(let i=0;i<burstCount;i++){const a=Math.random()*Math.PI*2,speed=2+Math.random()*6,shape=Math.random()<.35?'star':(Math.random()<.55?'flame':'orb');state.particles.push({x:cx,y:cy,vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,size:2+Math.random()*5,color:pal[Math.floor(Math.random()*pal.length)],life:1,decay:0.005+Math.random()*0.008,shape})}
+  let frame=0;
+  function drawStar(x,y,size,rot,color){ctx.fillStyle=color;ctx.save();ctx.translate(x,y);ctx.rotate(rot);ctx.beginPath();for(let j=0;j<5;j++){const ang=j*Math.PI*2/5-Math.PI/2;const ox=Math.cos(ang)*size*2,oy=Math.sin(ang)*size*2;if(j===0)ctx.moveTo(ox,oy);else ctx.lineTo(ox,oy);const ia=ang+Math.PI/5;ctx.lineTo(Math.cos(ia)*size*.8,Math.sin(ia)*size*.8)}ctx.closePath();ctx.fill();ctx.restore()}
+  function draw(now){
+    const elapsed=now-t0;if(elapsed>dur){canvas.remove();return}
+    ctx.clearRect(0,0,W,H);
+    const progress=elapsed/dur,globalAlpha=Math.max(0,1-progress*progress);
+    if(frame<5){ctx.fillStyle='rgba(255,255,255,'+(.35-frame*.07)+')';ctx.fillRect(0,0,W,H)}
+    if(kind==='dawn_night'){
+      const darkness=Math.max(0,1-progress*1.5),brightness=Math.max(0,progress*2-.7);
+      ctx.fillStyle=`rgba(15,5,40,${darkness*.7})`;ctx.fillRect(0,0,W,H);
+      if(brightness>0){const g=ctx.createRadialGradient(cx,cy,0,cx,cy,Math.max(W,H)*progress);g.addColorStop(0,`rgba(255,220,150,${brightness*.5})`);g.addColorStop(1,'rgba(255,150,100,0)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}
+    } else if(kind==='dawn_morning'){
+      const rayCount=14;
+      for(let i=0;i<rayCount;i++){const angle=(i/rayCount)*Math.PI*2+elapsed*.0005;const len=Math.max(W,H)*1.2;const alpha=Math.max(0,1-progress)*.25;ctx.save();ctx.translate(cx,cy);ctx.rotate(angle);const g=ctx.createLinearGradient(0,0,len,0);g.addColorStop(0,`rgba(255,230,120,${alpha})`);g.addColorStop(.7,`rgba(255,220,180,${alpha*.5})`);g.addColorStop(1,'rgba(255,255,200,0)');ctx.fillStyle=g;ctx.fillRect(0,-25,len,50);ctx.restore()}
+    } else if(progress<.5){
+      const grad=ctx.createRadialGradient(cx,cy,0,cx,cy,Math.max(W,H)*Math.max(progress,.1));
+      const colRGB=kind==='omega'?'168,85,247':kind==='primordial'?'244,63,94':kind==='transcendent'?'251,191,36':kind==='flame'?'255,100,0':kind==='wind'?'136,221,255':kind==='earth'?'139,90,43':kind==='water'?'0,136,255':kind==='master_element'?'255,200,100':'251,191,36';
+      grad.addColorStop(0,`rgba(${colRGB},${globalAlpha*.3})`);grad.addColorStop(1,`rgba(${colRGB},0)`);
+      ctx.fillStyle=grad;ctx.fillRect(0,0,W,H)
+    }
+    state.beams.forEach(b=>{if(progress<b.delay)return;b.life-=b.decay;const alpha=Math.max(0,b.life)*.55;const g=ctx.createLinearGradient(b.x,0,b.x,H);g.addColorStop(0,`rgba(255,255,220,${alpha})`);g.addColorStop(.55,`rgba(251,191,36,${alpha*.4})`);g.addColorStop(1,'rgba(251,191,36,0)');ctx.fillStyle=g;ctx.fillRect(b.x-b.width/2,0,b.width,H)});
+    state.spirals.forEach(s=>{s.a+=s.speed;s.r+=s.growth;s.life-=s.decay;if(s.life<=0)return;const x=cx+Math.cos(s.a)*s.r,y=cy+Math.sin(s.a)*s.r;ctx.globalAlpha=s.life*globalAlpha;const grad=ctx.createRadialGradient(x,y,0,x,y,s.size*3);grad.addColorStop(0,s.color);grad.addColorStop(1,'transparent');ctx.fillStyle=grad;ctx.beginPath();ctx.arc(x,y,s.size*3,0,Math.PI*2);ctx.fill()});
+    state.windStreaks.forEach(w=>{w.x+=w.speed;w.life-=w.decay;if(w.life<=0||w.x>W+200)return;ctx.globalAlpha=w.life*globalAlpha;ctx.strokeStyle=w.color;ctx.lineWidth=w.thickness;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(w.x,w.y);ctx.bezierCurveTo(w.x+w.len*.3,w.y-10,w.x+w.len*.6,w.y+10,w.x+w.len,w.y);ctx.stroke()});
+    state.rocks.forEach(r=>{r.x+=r.vx;r.y+=r.vy;r.rot+=r.rotSpeed;r.life-=r.decay;if(r.life<=0)return;ctx.globalAlpha=r.life*globalAlpha;ctx.fillStyle=r.color;ctx.save();ctx.translate(r.x,r.y);ctx.rotate(r.rot);ctx.beginPath();ctx.moveTo(-r.size,-r.size*.6);ctx.lineTo(r.size*.4,-r.size);ctx.lineTo(r.size,-r.size*.2);ctx.lineTo(r.size*.8,r.size*.8);ctx.lineTo(-r.size*.5,r.size);ctx.lineTo(-r.size*.9,r.size*.2);ctx.closePath();ctx.fill();ctx.restore()});
+    state.drops.forEach(d=>{d.x+=d.vx;d.y+=d.vy;d.life-=d.decay;if(d.life<=0)return;ctx.globalAlpha=d.life*globalAlpha;const grad=ctx.createRadialGradient(d.x,d.y,0,d.x,d.y,d.size*2);grad.addColorStop(0,d.color);grad.addColorStop(1,'transparent');ctx.fillStyle=grad;ctx.beginPath();ctx.ellipse(d.x,d.y,d.size*.6,d.size,0,0,Math.PI*2);ctx.fill()});
+    state.flames.forEach(f=>{f.x+=f.vx;f.y+=f.vy;f.vy-=.08;f.size*=.995;f.life-=f.decay;if(f.life<=0||f.y<-50)return;ctx.globalAlpha=f.life*globalAlpha;ctx.fillStyle=f.color;ctx.save();ctx.translate(f.x,f.y);ctx.beginPath();ctx.ellipse(0,0,f.size*.55,f.size*1.1,0,0,Math.PI*2);ctx.fill();ctx.restore()});
+    state.particles.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vx*=.97;p.vy*=.97;p.vy+=.05;p.life-=p.decay;if(p.life<=0)return;ctx.globalAlpha=p.life*globalAlpha;if(p.shape==='star')drawStar(p.x,p.y,p.size,elapsed*.003,p.color);else if(p.shape==='flame'){ctx.fillStyle=p.color;ctx.save();ctx.translate(p.x,p.y);ctx.beginPath();ctx.ellipse(0,0,p.size*.55,p.size*1.15,0,0,Math.PI*2);ctx.fill();ctx.restore()}else{const grad=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.size*2);grad.addColorStop(0,p.color);grad.addColorStop(1,'transparent');ctx.fillStyle=grad;ctx.beginPath();ctx.arc(p.x,p.y,p.size*2,0,Math.PI*2);ctx.fill()}});
+    ctx.globalAlpha=1;frame++;requestAnimationFrame(draw)
+  }
+  requestAnimationFrame(draw)
+}
+
+/* ============ DATA ============ */
+const R=[["Common",40,"#9ca3af"],["Uncommon",120,"#4ade80"],["Rare",400,"#60a5fa"],["Epic",1400,"#c084fc"],["Legendary",5000,"#f59e0b"],["Mythical",18000,"#f472b6"],["Ultimate",70000,"#22d3ee"],["ULTRA",300000,"#ef4444"],["Omega",1000000,"#a855f7"],["Primordial",4000000,"#f43f5e"],["Transcendent",15000000,"#fbbf24"]];
 const PRE=["Dusty","Polished","Gilded","Arcane","Royal","Mythic","Celestial","Primordial"];
 const NOUN=["Vase","Coin","Locket","Chalice","Compass","Mask","Dagger","Crown","Tapestry","Statue","Scroll","Lantern","Amulet","Helmet","Violin","Globe","Hourglass","Mirror","Idol","Tablet","Goblet","Sextant","Pocket Watch","Music Box","Scepter","Medallion"];
-const MUT=[["Silver",1.5],["Gold",2],["Diamond",3],["Emerald",4],["Ruby",5],["Jaded",6],["Rainbow",10],["Water-Infused",2.5],["Fiery",3.5],["Gamma Infused",7],["Galaxia",12],["Toxic",4.5]];
+const MUT=[["Silver",1.5],["Gold",2],["Diamond",3],["Emerald",4],["Ruby",5],["Jaded",6],["Rainbow",10],["Water-Infused",2.5],["Fiery",3.5],["Gamma Infused",7],["Galaxia",12],["Toxic",4.5],["Forsakened",15],["Master Flame",20],["Master Wind",18],["Master Earth",22],["Master Water",20],["Master Element",100],["Abyssal",25],["Alien",30],["Angelic",28],["Divinus",50],["Popular",8],["Insanely Popular",15],["Worldwide",35],["Fossilized",6],["Relic",12],["Dawn of Night",60],["Dawn of Morning",60],["Darkness Infused",5],["Light Infused",5]];
+const MUT_ANIM={'Master Flame':'flame','Master Wind':'wind','Master Earth':'earth','Master Water':'water','Master Element':'master_element','Dawn of Night':'dawn_night','Dawn of Morning':'dawn_morning'};
+const MUT_PRIORITY=['Master Element','Dawn of Night','Dawn of Morning','Master Flame','Master Wind','Master Earth','Master Water'];
+const MUT_WEIGHTS={'Silver':100,'Gold':80,'Diamond':60,'Emerald':50,'Ruby':40,'Jaded':30,'Rainbow':15,'Water-Infused':60,'Fiery':45,'Gamma Infused':25,'Galaxia':10,'Toxic':55,'Forsakened':8,'Master Flame':4,'Master Wind':4,'Master Earth':3.5,'Master Water':4,'Master Element':0.7,'Abyssal':5,'Alien':4,'Angelic':3.5,'Divinus':0.5,'Popular':15,'Insanely Popular':6,'Worldwide':1.5,'Fossilized':20,'Relic':10,'Dawn of Night':0.3,'Dawn of Morning':0.3,'Darkness Infused':25,'Light Infused':25};
+function pickMutWeighted(){const entries=Object.entries(MUT_WEIGHTS);const total=entries.reduce((s,[_,w])=>s+w,0);let r=Math.random()*total;for(const [name,w] of entries){r-=w;if(r<=0)return name}return entries[entries.length-1][0]}
+function rollMuts(chanceMod=1){if(Math.random()>0.3*chanceMod)return[];const r=Math.random();const count=r<0.75?1:(r<0.97?2:3);const picked=new Set();let attempts=0;while(picked.size<count&&attempts<25){picked.add(pickMutWeighted());attempts++}return[...picked]}
+const mutMultOf=muts=>muts.reduce((p,m)=>{const e=MUT.find(x=>x[0]===m);return p*(e?e[1]:1)},1);
+const mutsOf=it=>it.muts||(it.mut?[it.mut]:[]);
 const SZ=[["Normal",1,60],["Big",1.5,18],["Huge",2,10],["Massive",3,6],["Colossal",5,3.5],["Titanic",8,1.8],["MEGATITAN!!!",15,.7]];
 const LOC=[["Backyard Sale",0,1],["Garage Sale",1500,1.3],["Flea Market",5e3,1.7],["Pawn Shop",15e3,2.2],["Estate Auction",4e4,3],["Harbor Warehouse",1e5,4],["Museum Vault",25e4,6],["Desert Dig Site",6e5,9],["Sunken Galleon",1.5e6,14],["Orbital Station",4e6,22],["Void Bazaar",1e7,35],["Obsidian VIP Sanctum",0,60],["Mafia Boss",0,80],["Dragon-Kid",0,110],["Magical Fairy",0,150],["Great Superhero",0,200],["Underground Fighter",0,280],["Cyborg",0,400]];
 const UP=[["Master Appraiser","Narrows value estimates",600],["Relic Magnet","Better rarity luck",800],["Anomaly Scanner","More mutations",700],["Silver Tongue","Higher sell prices",900]];
@@ -115,44 +264,14 @@ const $=s=>document.querySelector(s);
 const pk=a=>a[Math.floor(Math.random()*a.length)];
 const EXQ=[["Mafia Boss","Earn $5M in lifetime sales","sales",5e6],["Dragon-Kid","Sell 10 Mythical+ items","myth",10],["Magical Fairy","Win 150 auctions","wins",150],["Great Superhero","Upgrade one item to Level 15","maxLvl",15],["Underground Fighter","Win 25 duels (5+ rival counter-bids each)","duel",25],["Cyborg","Reach 3 rebirths","reb",3]];
 const EXI=[["Don's Signet Ring","Velvet Mob Ledger","Gilded Tommy Gun","Casino Vault Key","Boss's Diamond Cufflinks"],["Dragon Egg","Ember Scale Armor","Dragonfire Pendant","Wyrm Tooth Dagger","Hoard Crown"],["Pixie Dust Vial","Moonpetal Wand","Fairy Queen's Wings","Starlight Acorn","Enchanted Lily Crown"],["Hero's Caped Emblem","Shield of Justice","Power Gauntlet","Skyline Beacon","Origin Story Comic #1"],["Champion's Belt","Blood-Wrapped Gloves","Cage Door Key","Underground Ring Bell","Iron Knuckles"],["Neural Core Chip","Plasma Arm Cannon","Chrome Optic Lens","Quantum Servo","Overclocked Heart"]];
-const TR=[["Aggressive",.9,1.0,["Mine. Back off!","Is that all you've got?","I don't lose!"],["Ugh, fine. Take it."],["Ha, too slow!"]],["Cautious",.55,.85,["Hmm... I'll risk a bit more.","Still worth it, I think.","One more, carefully."],["Too rich for my blood."],["Slow and steady wins."]],["Sneaky",.75,1.05,["Psst... nice try.","Thanks for warming it up.","I know something you don't."],["I was never really interested."],["Gotcha. Read you like a book."]],["Showoff",.7,.95,["Watch a pro work!","Make way for the champ.","Easy money."],["Meh, it's ugly anyway."],["Another trophy for the shelf!"]]];
-
+const TR=[["Aggressive",.9,1,["Mine. Back off!","Is that all you've got?","I don't lose!"],["Ugh, fine. Take it."],["Ha, too slow!"]],["Cautious",.55,.85,["Hmm... I'll risk a bit more.","Still worth it, I think.","One more, carefully."],["Too rich for my blood."],["Slow and steady wins."]],["Sneaky",.75,1.05,["Psst... nice try.","Thanks for warming it up.","I know something you don't."],["I was never really interested."],["Gotcha. Read you like a book."]],["Showoff",.7,.95,["Watch a pro work!","Make way for the champ.","Easy money."],["Meh, it's ugly anyway."],["Another trophy for the shelf!"]]];
 function mkRv(){const F=["Vince","Luna","Rex","Mika","Otto","Zara","Boris","Nia","Kai","Dante","Pearl","Hugo"],L=["Voss","Blake","Okoye","Tanaka","Moreau","Reyes","Kowalski","Singh"],f=[...F].sort(()=>Math.random()-.5),t=[...TR].sort(()=>Math.random()-.5);return[0,1,2,3].map(i=>{const g=20+Math.floor(Math.random()*20);return{n:f[i]+" "+pk(L),tr:t[i][0],ag:t[i][1],sk:t[i][2]*(.85+Math.random()*.25),b:t[i][3],o:t[i][4],wl:t[i][5],w:Math.floor(g*(.1+Math.random()*.25)),g}})}
 const qv=k=>k=="reb"?S.reb:S.q[k];
 const DIST=[8,6,5,4,2,1,1,1],DX=[8,6,5,3,1,0,0,0],EXR=[4,5,5,6,7];
 const CAT=LOC.map((l,i)=>{const ex=i>11,d=ex?DX:DIST,a=[];let k=0;d.forEach((cnt,r)=>{for(let j=0;j<cnt;j++)a.push({r,name:PRE[r]+" "+NOUN[(i*5+k++)%26]})});if(ex)EXI[i-12].forEach((nm,j)=>a.push({r:EXR[j],name:nm,ex:1}));a.forEach((c,j)=>{c.id=i+"-"+j;c.loc=i});return a});
 const ALL=[].concat(...CAT).sort((a,b)=>b.r-a.r||b.loc-a.loc);ALL.forEach((c,i)=>c.idx=i+1);
-
-/* ===== CRATE-EXCLUSIVE INDEX ITEMS (80) ===== */
-const EXC_ITEMS=(()=>{
-  const items=[]; let n=0;
-  const omegaAdj=["Astral","Celestial","Cosmic","Void","Ethereal","Eternal","Primeval"];
-  const omegaObj=["Crown","Scepter","Chalice","Amulet","Orb"];
-  omegaAdj.forEach(a=>omegaObj.forEach(o=>{
-    if(n<35){items.push({name:"Omega "+a+" "+o,r:8,id:"exc-"+n,crateOnly:true});n++;}
-  }));
-  const primAdj=["Ancient","Primal","Infinite","Boundless","Divine","Fabled"];
-  const primObj=["Relic","Idol","Totem","Aegis","Diadem"];
-  primAdj.forEach(a=>primObj.forEach(o=>{
-    if(n<65){items.push({name:"Primordial "+a+" "+o,r:9,id:"exc-"+n,crateOnly:true});n++;}
-  }));
-  const transAdj=["Ultimate","Supreme","Eternal"];
-  const transObj=["Talisman","Grimoire","Codex","Prism","Brazier"];
-  transAdj.forEach(a=>transObj.forEach(o=>{
-    if(n<80){items.push({name:"Transcendent "+a+" "+o,r:10,id:"exc-"+n,crateOnly:true});n++;}
-  }));
-  return items;
-})();
-
-const odds=c=>{
-  if(c.crateOnly)return "Crate only";
-  const t=c.loc,w=[50,28,13,6,2.2,.7,.2,.05].map((x,i)=>i?x*Math.pow(1+.18*t,i):x),s=w.reduce((a,b)=>a+b,0);
-  if(c.ex)return 13;
-  const nx=CAT[t].filter(x=>!x.ex),mx=Math.max(...nx.map(x=>x.r));
-  let p=0;w.forEach((x,r)=>{if(Math.min(r,mx)==c.r)p+=x/s});
-  p/=nx.filter(x=>x.r==c.r).length;
-  return Math.round(1/(p*(t>11?.6:1)));
-};
+const EXC_ITEMS=(()=>{const items=[];let n=0;const oA=["Astral","Celestial","Cosmic","Void","Ethereal","Eternal","Primeval"],oO=["Crown","Scepter","Chalice","Amulet","Orb"];oA.forEach(a=>oO.forEach(o=>{if(n<35){items.push({name:"Omega "+a+" "+o,r:8,id:"exc-"+n,crateOnly:true});n++}}));const pA=["Ancient","Primal","Infinite","Boundless","Divine","Fabled"],pO=["Relic","Idol","Totem","Aegis","Diadem"];pA.forEach(a=>pO.forEach(o=>{if(n<65){items.push({name:"Primordial "+a+" "+o,r:9,id:"exc-"+n,crateOnly:true});n++}}));const tA=["Ultimate","Supreme","Eternal"],tO=["Talisman","Grimoire","Codex","Prism","Brazier"];tA.forEach(a=>tO.forEach(o=>{if(n<80){items.push({name:"Transcendent "+a+" "+o,r:10,id:"exc-"+n,crateOnly:true});n++}}));return items})();
+const odds=c=>{if(c.crateOnly)return"Crate only";const t=c.loc,w=[50,28,13,6,2.2,.7,.2,.05].map((x,i)=>i?x*Math.pow(1+.18*t,i):x),s=w.reduce((a,b)=>a+b,0);if(c.ex)return 13;const nx=CAT[t].filter(x=>!x.ex),mx=Math.max(...nx.map(x=>x.r));let p=0;w.forEach((x,r)=>{if(Math.min(r,mx)==c.r)p+=x/s});p/=nx.filter(x=>x.r==c.r).length;return Math.round(1/(p*(t>11?.6:1)))};
 const rwd=i=>({b:.1+.02*i,c:Math.round(2500*Math.pow(LOC[i][2],1.5))});
 let il=0;function setIl(v){il=+v;render()}
 const BN=["Vince","Luna","Rex","Mika","Otto","Zara","Boris","Nia","Kai","Dante","Pearl","Hugo"],HG=[["!",.12,.75],["!!",.3,.45],["!!!",.75,.15]];
@@ -160,37 +279,22 @@ let O=null;
 function offers(id){const it=S.inv.find(i=>i.id==id),p=price(it);O={id,b:[...BN].sort(()=>Math.random()-.5).slice(0,8).map(n=>({n,o:Math.round(p*(.55+Math.random()*.5)*(Math.random()<.12?1.3:1)),t:0,ok:1,m:"“"+pk(["I love this!","Hmm, interesting piece.","Just my style!","I'll take it, for a price."])+"”"}))};showO()}
 function closeO(){const d=document.getElementById("om");if(d)d.remove();O=null}
 function accept(i){const o=O.b[i].o,id=O.id;closeO();sell(id,o)}
-function haggle(i,k){const b=O.b[i],h=HG[k],ch=Math.max(.03,h[2]-.1*b.t);b.t++;
- if(Math.random()<ch){b.o=Math.round(b.o*(1+h[1]));b.m="“"+pk(["Fine, you drive a hard bargain!","Ooh, okay, sweeter deal!","Alright, alright!"])+"” 💰"}else{b.ok=0;b.m="“"+pk(["Nah, I'm out!","Too greedy, bye!","Forget it!"])+"” 💨 (lost interest)"}
- if(k==2&&Math.random()<.35){const l=O.b.filter(x=>x.ok&&x!=b);if(l.length){const x=pk(l);x.ok=0;x.m="Got spooked and left 💨"}}
- showO()}
-function showO(){let d=document.getElementById("om");if(!d){d=document.createElement("div");d.id="om";d.style.cssText="position:fixed;inset:0;z-index:98;background:#000a;display:flex;align-items:center;justify-content:center;padding:12px";document.body.appendChild(d)}
- const it=S.inv.find(i=>i.id==O.id),p=price(it),best=Math.max(0,...O.b.filter(b=>b.ok).map(b=>b.o)),left=O.b.filter(b=>b.ok).length;
- d.innerHTML=`<div class="c" style="width:min(520px,100%);max-height:88vh;overflow:auto;margin:0"><div class="r"><b>${it.name}</b><span class="mu">Value ${fmt(p)}</span></div>${multView(it)}<div class="mu">8 buyers made offers (${left} still interested). Haggle to push a price up: (!) +12%, (!!) +30%, (!!!) +75%. The more !, the bigger the bump but the more likely that buyer walks away.</div>`+O.b.map((b,i)=>`<div class="c r" style="padding:8px 10px;margin:6px 0;opacity:${b.ok?1:.4}"><span style="display:flex;gap:8px;align-items:center">${av(b.n,38,b.ok?(b.o==best?1:0):3)}<span><b>${b.n}</b> <span class="${b.ok&&b.o==best?"ok":"mu"}">${fmt(b.o)}${b.ok&&b.o==best?" ★ best":""}</span><div class="mu">${b.m||""}</div></span></span>${b.ok?`<span><button class="p" onclick="accept(${i})">Accept</button> ${HG.map((h,k)=>`<button onclick="haggle(${i},${k})">(${h[0]})</button>`).join(" ")}</span>`:""}</div>`).join("")+`<button onclick="closeO()" style="width:100%">Keep item</button></div>`}
-function genCrate(){const t=S.loc,p3=Math.min(.3,.02*t),p2=Math.min(.6,.1+.03*t),r=Math.random(),n=r<p3?3:r<p3+p2?2:1,a=[];for(let i=0;i<n;i++)a.push(gen());
- if(Math.random()<Math.min(.4,.08+.015*t)){const m=pk(a);m.myst=1;m.rev=0;m.mv=Math.random()<.25?.3:1.5+Math.random()*2.5;m.v=Math.max(1,Math.round(m.v*m.mv))}return a}
+function haggle(i,k){const b=O.b[i],h=HG[k],ch=Math.max(.03,h[2]-.1*b.t);b.t++;if(Math.random()<ch){b.o=Math.round(b.o*(1+h[1]));b.m="“"+pk(["Fine, you drive a hard bargain!","Ooh, okay, sweeter deal!","Alright, alright!"])+"” 💰"}else{b.ok=0;b.m="“"+pk(["Nah, I'm out!","Too greedy, bye!","Forget it!"])+"” 💨"}if(k==2&&Math.random()<.35){const l=O.b.filter(x=>x.ok&&x!=b);if(l.length){const x=pk(l);x.ok=0;x.m="Got spooked and left 💨"}}showO()}
+function showO(){let d=document.getElementById("om");if(!d){d=document.createElement("div");d.id="om";d.style.cssText="position:fixed;inset:0;z-index:98;background:#000a;display:flex;align-items:center;justify-content:center;padding:12px";document.body.appendChild(d)}const it=S.inv.find(i=>i.id==O.id),p=price(it),best=Math.max(0,...O.b.filter(b=>b.ok).map(b=>b.o)),left=O.b.filter(b=>b.ok).length;d.innerHTML=`<div class="c" style="width:min(520px,100%);max-height:88vh;overflow:auto;margin:0"><div class="r"><b>${it.name}</b><span class="mu">Value ${fmt(p)}</span></div>${multView(it)}<div class="mu">8 buyers (${left} interested). Haggle: (!) +12%, (!!) +30%, (!!!) +75%.</div>`+O.b.map((b,i)=>`<div class="c r" style="padding:8px 10px;margin:6px 0;opacity:${b.ok?1:.4}"><span style="display:flex;gap:8px;align-items:center">${av(b.n,38,b.ok?(b.o==best?1:0):3)}<span><b>${b.n}</b> <span class="${b.ok&&b.o==best?"ok":"mu"}">${fmt(b.o)}${b.ok&&b.o==best?" ★":""}</span><div class="mu">${b.m||""}</div></span></span>${b.ok?`<span><button class="p" onclick="accept(${i})">Accept</button> ${HG.map((h,k)=>`<button onclick="haggle(${i},${k})">(${h[0]})</button>`).join(" ")}</span>`:""}</div>`).join("")+`<button onclick="closeO()" style="width:100%">Keep item</button></div>`}
+function genCrate(){const t=S.loc,p3=Math.min(.3,.02*t),p2=Math.min(.6,.1+.03*t),r=Math.random(),n=r<p3?3:r<p3+p2?2:1,a=[];for(let i=0;i<n;i++)a.push(gen());if(Math.random()<Math.min(.4,.08+.015*t)){const m=pk(a);m.myst=1;m.rev=0;m.mv=Math.random()<.25?.3:1.5+Math.random()*2.5;m.v=Math.max(1,Math.round(m.v*m.mv))}return a}
 let SH=null,st=null;
 function showClose(){clearInterval(st);const d=document.getElementById("sm");if(d)d.remove();SH=null}
 function openShow(id){const it=S.inv.find(i=>i.id==id),p=price(it);SH={id,p,fee:Math.round(p*.08),price:Math.round(p*.2),lead:-1,run:0,done:0,log:[],b:[...BN].sort(()=>Math.random()-.5).slice(0,8).map(n=>({n,m:p*(.3+Math.random()*.9)*(Math.random()<.12?1.5:1),out:0}))};drawSH()}
 function startSH(){SH.run=1;st=setInterval(tickSH,380);drawSH()}
-function tickSH(){const inc=Math.max(1,Math.round(SH.p*.06));SH.b.forEach((b,i)=>{if(i!=SH.lead&&b.m<SH.price+inc)b.out=1});
- const c=SH.b.map((b,i)=>i).filter(i=>!SH.b[i].out&&i!=SH.lead);
- if(!c.length){clearInterval(st);SH.done=1;return drawSH()}
- const i=pk(c);SH.price+=inc;SH.lead=i;SH.log.push(SH.b[i].n+" bids "+fmt(SH.price));drawSH()}
+function tickSH(){const inc=Math.max(1,Math.round(SH.p*.06));SH.b.forEach((b,i)=>{if(i!=SH.lead&&b.m<SH.price+inc)b.out=1});const c=SH.b.map((b,i)=>i).filter(i=>!SH.b[i].out&&i!=SH.lead);if(!c.length){clearInterval(st);SH.done=1;return drawSH()}const i=pk(c);SH.price+=inc;SH.lead=i;SH.log.push(SH.b[i].n+" bids "+fmt(SH.price));drawSH()}
 function collectSH(){const id=SH.id,net=Math.max(1,SH.price-SH.fee);showClose();sell(id,net)}
-function drawSH(){let d=document.getElementById("sm");if(!d){d=document.createElement("div");d.id="sm";d.style.cssText="position:fixed;inset:0;z-index:98;background:#000a;display:flex;align-items:center;justify-content:center;padding:12px";document.body.appendChild(d)}
- const it=S.inv.find(i=>i.id==SH.id),net=Math.max(1,SH.price-SH.fee);
- d.innerHTML=`<div class="c" style="width:min(520px,100%);max-height:88vh;overflow:auto;margin:0"><div class="r"><b>🎤 Auction Show: ${it.name}</b><span class="mu">Value ${fmt(SH.p)}</span></div>${multView(it)}<div class="mu">8 bidders. Entry fee ${fmt(SH.fee)} (8%), taken from the sale.</div><div class="big" style="margin:8px 0">Current bid: ${fmt(SH.price)}</div>`+SH.b.map((b,i)=>`<div class="r mu" style="opacity:${b.out?.4:1}"><span style="display:flex;gap:6px;align-items:center">${av(b.n,30,b.out?3:i==SH.lead?1:0)}${b.n}</span><span>${b.out?"dropped out":i==SH.lead?"🔨 leading":"bidding"}</span></div>`).join("")+`<div class="mu" style="margin:8px 0;min-height:40px">${SH.log.slice(-4).join("<br>")}</div>`+(SH.done?(SH.lead<0?`<div>No bids.</div>`:`<div class="ok">Sold to ${SH.b[SH.lead].n} for ${fmt(SH.price)}. You get ${fmt(net)} after the fee.</div><button class="p" style="width:100%;margin:6px 0" onclick="collectSH()">Collect ${fmt(net)}</button>`):SH.run?`<button disabled style="width:100%">Show running...</button>`:`<button class="p" style="width:100%" onclick="startSH()">Start the show</button>`)+`<button onclick="showClose()" style="width:100%;margin-top:6px">${SH.done?"Close":"Cancel"}</button></div>`}
+function drawSH(){let d=document.getElementById("sm");if(!d){d=document.createElement("div");d.id="sm";d.style.cssText="position:fixed;inset:0;z-index:98;background:#000a;display:flex;align-items:center;justify-content:center;padding:12px";document.body.appendChild(d)}const it=S.inv.find(i=>i.id==SH.id),net=Math.max(1,SH.price-SH.fee);d.innerHTML=`<div class="c" style="width:min(520px,100%);max-height:88vh;overflow:auto;margin:0"><div class="r"><b>🎤 Auction Show: ${it.name}</b><span class="mu">Value ${fmt(SH.p)}</span></div>${multView(it)}<div class="mu">8 bidders. Entry fee ${fmt(SH.fee)} (8%).</div><div class="big" style="margin:8px 0">Current bid: ${fmt(SH.price)}</div>`+SH.b.map((b,i)=>`<div class="r mu" style="opacity:${b.out?.4:1}"><span style="display:flex;gap:6px;align-items:center">${av(b.n,30,b.out?3:i==SH.lead?1:0)}${b.n}</span><span>${b.out?"dropped out":i==SH.lead?"🔨 leading":"bidding"}</span></div>`).join("")+`<div class="mu" style="margin:8px 0;min-height:40px">${SH.log.slice(-4).join("<br>")}</div>`+(SH.done?(SH.lead<0?`<div>No bids.</div>`:`<div class="ok">Sold to ${SH.b[SH.lead].n} for ${fmt(SH.price)}. You get ${fmt(net)} after the fee.</div><button class="p" style="width:100%;margin:6px 0" onclick="collectSH()">Collect ${fmt(net)}</button>`):SH.run?`<button disabled style="width:100%">Show running...</button>`:`<button class="p" style="width:100%" onclick="startSH()">Start the show</button>`)+`<button onclick="showClose()" style="width:100%;margin-top:6px">${SH.done?"Close":"Cancel"}</button></div>`}
 let pm=-1,LK=null;
 function kingName(){let b=null,br=-1;S.rv.forEach(r=>{const x=r.w/r.g;if(x>br){br=x;b=r.n}});if(S.you.g>=5&&S.you.w/S.you.g>br)b="You";return b}
 function newRivals(){S.rv=mkRv();A.rv=S.rv.map(r=>A.T*r.sk*(.7+Math.random()*.5)*am(1));A.chat.push(["Announcer","New bidders just walked in!"]);const r=pk(S.rv);say(r,pk(r.b));LK=kingName()}
 const SK=["#f6d2b0","#e0ac7e","#c68642","#8d5524","#ffdbac"],HR=["#2b1d0e","#7c4a1e","#e8c547","#c0392b","#6b7280","#7c3aed"],SHT=["#ef4444","#3b82f6","#22c55e","#f59e0b","#a855f7","#ec4899","#14b8a6"];
 const hs=s=>[...s].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
-function av(n,z=44,mood=0,cr=0){const h=hs(n),sk=SK[h%5],hr=HR[(h>>3)%6],sh=SHT[(h>>6)%7],st=(h>>9)%4,ac=(h>>11)%4,k='stroke="#2b1d0e" stroke-width="2.5" stroke-linejoin="round"';
- const mouth=mood==1?`<path d="M18 27 Q24 35 30 27Z" fill="#7f1d1d" ${k}/>`:mood==3?`<path d="M19 31 Q24 27 29 31" fill="none" ${k}/>`:mood==2?`<path d="M19 30 L29 30" fill="none" ${k}/><path d="M16 17 L22 20M32 17 L26 20" ${k}/>`:`<path d="M19 28 Q24 32 29 28" fill="none" ${k}/>`;
- const body=`<path d="M5 52 Q5 35 24 35 Q43 35 43 52Z" fill="${sh}" ${k}/>`+(st==1?`<path d="M24 36 L21 41 L24 51 L27 41Z" fill="#111827"/>`:st==2?`<path d="M20 37 V46M28 37 V46" stroke="#fff" stroke-width="2"/>`:st==3?`<path d="M8 43 H40M7 48 H41" stroke="#fff" stroke-width="3" opacity=".7"/>`:`<path d="M18 36 L24 42 L30 36" fill="#fff" ${k}/>`);
- const hair=ac==2?`<path d="M10 19 Q24 -2 38 19Z" fill="${sh}" ${k}/><path d="M8 19 H30" ${k}/>`:ac==3?`<path d="M11 21 Q11 8 24 8 Q37 8 37 21 Q32 14 24 14 Q16 14 11 21Z" fill="${hr}" ${k}/><path d="M11 17 Q24 11 37 17" fill="none" stroke="#ef4444" stroke-width="4"/>`:`<path d="M11 21 Q11 8 24 8 Q37 8 37 21 Q32 14 24 14 Q16 14 11 21Z" fill="${hr}" ${k}/>`;
- return`<svg class="av" style="--d:${(h%9)/5}s" width="${z}" height="${Math.round(z*1.2)}" viewBox="0 -6 48 58">${body}<circle cx="24" cy="23" r="13" fill="${sk}" ${k}/>${hair}<circle cx="19" cy="22" r="1.8" fill="#111"/><circle cx="29" cy="22" r="1.8" fill="#111"/>${ac==1?`<circle cx="19" cy="22" r="4.5" fill="none" ${k}/><circle cx="29" cy="22" r="4.5" fill="none" ${k}/>`:""}${mouth}${cr?'<path class="crn" d="M12 11 L14 0 L19 7 L24 -3 L29 7 L34 0 L36 11Z" fill="#fbbf24" stroke="#2b1d0e" stroke-width="2.5" stroke-linejoin="round"/>':""}</svg>`}
+function av(n,z=44,mood=0,cr=0){const h=hs(n),sk=SK[h%5],hr=HR[(h>>3)%6],sh=SHT[(h>>6)%7],st=(h>>9)%4,ac=(h>>11)%4,k='stroke="#2b1d0e" stroke-width="2.5" stroke-linejoin="round"';const mouth=mood==1?`<path d="M18 27 Q24 35 30 27Z" fill="#7f1d1d" ${k}/>`:mood==3?`<path d="M19 31 Q24 27 29 31" fill="none" ${k}/>`:mood==2?`<path d="M19 30 L29 30" fill="none" ${k}/><path d="M16 17 L22 20M32 17 L26 20" ${k}/>`:`<path d="M19 28 Q24 32 29 28" fill="none" ${k}/>`;const body=`<path d="M5 52 Q5 35 24 35 Q43 35 43 52Z" fill="${sh}" ${k}/>`+(st==1?`<path d="M24 36 L21 41 L24 51 L27 41Z" fill="#111827"/>`:st==2?`<path d="M20 37 V46M28 37 V46" stroke="#fff" stroke-width="2"/>`:st==3?`<path d="M8 43 H40M7 48 H41" stroke="#fff" stroke-width="3" opacity=".7"/>`:`<path d="M18 36 L24 42 L30 36" fill="#fff" ${k}/>`);const hair=ac==2?`<path d="M10 19 Q24 -2 38 19Z" fill="${sh}" ${k}/><path d="M8 19 H30" ${k}/>`:ac==3?`<path d="M11 21 Q11 8 24 8 Q37 8 37 21 Q32 14 24 14 Q16 14 11 21Z" fill="${hr}" ${k}/><path d="M11 17 Q24 11 37 17" fill="none" stroke="#ef4444" stroke-width="4"/>`:`<path d="M11 21 Q11 8 24 8 Q37 8 37 21 Q32 14 24 14 Q16 14 11 21Z" fill="${hr}" ${k}/>`;return`<svg class="av" style="--d:${(h%9)/5}s" width="${z}" height="${Math.round(z*1.2)}" viewBox="0 -6 48 58">${body}<circle cx="24" cy="23" r="13" fill="${sk}" ${k}/>${hair}<circle cx="19" cy="22" r="1.8" fill="#111"/><circle cx="29" cy="22" r="1.8" fill="#111"/>${ac==1?`<circle cx="19" cy="22" r="4.5" fill="none" ${k}/><circle cx="29" cy="22" r="4.5" fill="none" ${k}/>`:""}${mouth}${cr?'<path class="crn" d="M12 11 L14 0 L19 7 L24 -3 L29 7 L34 0 L36 11Z" fill="#fbbf24" stroke="#2b1d0e" stroke-width="2.5" stroke-linejoin="round"/>':""}</svg>`}
 function conf(){for(let i=0;i<18;i++){const e=document.createElement("i");e.textContent=pk(["🪙","✨","⭐","💰"]);e.className="cf";e.style.cssText=`left:${Math.random()*100}vw;animation-delay:${Math.random()*.4}s`;document.body.appendChild(e);setTimeout(()=>e.remove(),2200)}}
 const ART_P=1e-5;
 const ARTS=[["Crown of Midas","👑","Permanent ×3 sell value on everything","#fbbf24",3],["Eye of Infinity","👁️","Permanent: every rival bids 50% less","#22d3ee",.5],["Heart of the Void","🌌","Permanent ×5 item value in every crate","#a855f7",5]];
@@ -201,208 +305,161 @@ function showArt(i,pv){
  const sp=Array.from({length:36},()=>{const g=Math.random()*6.28,r=100+Math.random()*220;return`<i class="sp" style="left:50%;top:50%;--x:${Math.cos(g)*r}px;--y:${Math.sin(g)*r}px;animation-delay:${Math.random()*.6}s"></i>`}).join("");
  const burst=Array.from({length:14},()=>{const g=Math.random()*6.28,r=150+Math.random()*220;return`<i class="burst" style="--x:${Math.cos(g)*r}px;--y:${Math.sin(g)*r}px;animation-delay:${.15+Math.random()*.35}s">${pk(["✨","⭐","💫","🌟","💥"])}</i>`}).join("");
  const rise=Array.from({length:9},()=>`<i class="rise" style="left:${8+Math.random()*84}%;animation-delay:${.3+Math.random()*1.2}s;animation-duration:${2.2+Math.random()*1.4}s">${pk(["✨","⭐","💫"])}</i>`).join("");
- d.innerHTML=`
-  <div class="flash"></div>
-  <div class="ring"></div><div class="ring" style="animation-delay:.18s"></div><div class="ring" style="animation-delay:.36s"></div>
-  <div class="beam"></div>
-  <div class="ry"></div>
-  <div class="ic">${a[1]}${sp}</div>
-  ${burst}${rise}
-  <div class="tag" style="color:${a[3]};margin-top:18px;position:relative;animation:pin .5s .35s both">${pv?"PREVIEW":"ARTIFACT FOUND"}</div>
-  <h2 class="shimmer" style="position:relative;font-size:34px;margin:8px 0;font-weight:700">${a[0]}</h2>
-  <div style="position:relative;font-size:18px;animation:pin .6s .55s both">${a[2]}</div>
-  <div style="position:relative;margin-top:28px;opacity:.7;animation:pin .6s .75s both">Tap to continue</div>`;
- d.onclick=()=>d.remove();document.body.appendChild(d)}
-function artView(){return`<div class="c"><b>Artifacts</b><div class="mu">Only 3 exist. Every new auction has a fixed 0.001% chance (1 in 100,000) to drop one, and every Mystery Crate has 0.01% (0.1% for Eternal). Luck upgrades, locations and rebirths do NOT change those chances. Buffs are permanent and survive rebirth.</div></div>`+ARTS.map((a,i)=>{const o=S.art.includes(i);return`<div class="c ${o?"art":""}" style="${o?"--g:"+a[3]:"opacity:.65"}"><div class="r"><span class="big">${o?a[1]+" "+a[0]:"❔ ???"}</span><span class="tag" style="color:${a[3]}">ARTIFACT</span></div><div>${o?"<b>"+a[2]+"</b>":"Unknown relic - buff hidden"}</div><div class="mu">${o?"Permanent · Active":"Drop chance 0.001% (auction) / 0.01%–0.1% (crate)"}</div><button style="margin-top:6px" onclick="showArt(${i},${o?0:1})">${o?"Replay animation":"Preview animation"}</button></div>`}).join("")}
+ d.innerHTML=`<div class="flash"></div><div class="ring"></div><div class="ring" style="animation-delay:.18s"></div><div class="ring" style="animation-delay:.36s"></div><div class="beam"></div><div class="ry"></div><div class="ic">${a[1]}${sp}</div>${burst}${rise}<div class="tag" style="color:${a[3]};margin-top:18px;position:relative;animation:pin .5s .35s both">${pv?"PREVIEW":"ARTIFACT FOUND"}</div><h2 class="shimmer" style="position:relative;font-size:34px;margin:8px 0;font-weight:700">${a[0]}</h2><div style="position:relative;font-size:18px;animation:pin .6s .55s both">${a[2]}</div><div style="position:relative;margin-top:28px;opacity:.7;animation:pin .6s .75s both">Tap to continue</div>`;
+ d.onclick=()=>d.remove();document.body.appendChild(d);
+ if(!pv){SFX.artifact();setTimeout(()=>vfx('artifact',d),100)}else{setTimeout(()=>vfx('artifact',d),0)}
+}
+function artView(){return`<div class="c"><b>Artifacts</b><div class="mu">Only 3 exist. Auctions: 0.001%. Crates: 0.01% standard, 0.1% Eternal, 0.5% Infinite. Buffs are permanent and survive rebirth.</div></div>`+ARTS.map((a,i)=>{const o=S.art.includes(i);return`<div class="c ${o?"art":""}" style="${o?"--g:"+a[3]:"opacity:.65"}"><div class="r"><span class="big">${o?a[1]+" "+a[0]:"❔ ???"}</span><span class="tag" style="color:${a[3]}">ARTIFACT</span></div><div>${o?"<b>"+a[2]+"</b>":"Unknown relic - buff hidden"}</div><div class="mu">${o?"Permanent · Active":"Auction: 0.001% · Crate: 0.01% / 0.1% / 0.5%"}</div><button style="margin-top:6px" onclick="showArt(${i},${o?0:1})">${o?"Replay":"Preview"} animation</button></div>`}).join("")}
 let idxMode="col";
 function setIdxMode(m){idxMode=m;render()}
-
 function collectionIndex(){
- const isCrateLoc = il === LOC.length;
- const items = isCrateLoc ? EXC_ITEMS : CAT[il];
- const locName = isCrateLoc ? "✦ Crate Exclusives" : LOC[il][0];
- const found = items.filter(c=>S.col[c.id]).length;
- const tot = items.length;
- const done = !isCrateLoc && S.cr.includes(il);
- const r = isCrateLoc ? null : rwd(il);
- const all = Object.keys(S.col).length;
- const totalAll = ALL.length + EXC_ITEMS.length;
-
- const itemHtml = isCrateLoc
-  ? [...items].sort((a,b)=>b.r-a.r).map((c,idx)=>{
-      const f = S.col[c.id];
-      const idxStr = `#${(idx+1).toString().padStart(2,"0")}`;
-      return `<div class="c r" style="padding:8px 12px;opacity:${f?1:.55}">
-        <span><b>${idxStr}</b> ${f?c.name:"???"} <span class="tag" style="color:${R[c.r][2]}">${R[c.r][0]}</span></span>
-        <span class="mu">Crate only ${f?"✔":""}</span></div>`;
-    }).join("")
-  : [...items].sort((a,b)=>a.idx-b.idx).map(c=>{
-      const f = S.col[c.id];
-      return `<div class="c r" style="padding:8px 12px;opacity:${f?1:.55}">
-        <span><b>#${String(c.idx).padStart(3,"0")}</b> ${f?c.name:"???"} <span class="tag" style="color:${R[c.r][2]}">${R[c.r][0]}</span>${c.ex?' <span class="tag" style="color:#f59e0b">★</span>':""}</span>
-        <span class="mu">1 in ${odds(c).toLocaleString()} ${f?"✔":""}</span></div>`;
-    }).join("");
-
- return `<div class="c"><div class="r"><b>Collection Index</b><span>${all} / ${totalAll} found</span></div>
-   <div class="mu">#1 is the rarest item in the game — the rarer the item, the smaller its index number. Complete a location's full set for a permanent sell bonus + cash. Complete all 18 sets for +100% Master Collector bonus (${S.cr.length}/18). Crate Exclusives come from Diamond, Ruby, Obsidian &amp; Eternal crates only.</div></div>
-   <div class="c">
-     <select onchange="setIl(this.value)" style="font:inherit;padding:6px;width:100%;background:var(--card);color:var(--tx)">
-       ${LOC.map((l,i)=>`<option value="${i}" ${i==il?"selected":""}>${l[0]} (${CAT[i].filter(c=>S.col[c.id]).length}/${CAT[i].length})</option>`).join("")}
-       <option value="${LOC.length}" ${il==LOC.length?"selected":""}>✦ Crate Exclusives (${EXC_ITEMS.filter(c=>S.col[c.id]).length}/${EXC_ITEMS.length})</option>
-     </select>
-     <div class="r" style="margin-top:8px"><b>${found} / ${tot}</b>
-       <span class="${done?"ok":"mu"}">${isCrateLoc?"Obtainable from Diamond+ crates":(done?"✔ Reward claimed":"Reward: +"+Math.round(r.b*100)+"% sell bonus + "+fmt(r.c))}</span>
-     </div>
-     <div class="bar"><i style="width:${found/tot*100}%"></i></div>
-   </div>
-   ${itemHtml}`;
+ const isCrateLoc=il===LOC.length;const items=isCrateLoc?EXC_ITEMS:CAT[il];const found=items.filter(c=>S.col[c.id]).length,tot=items.length;const done=!isCrateLoc&&S.cr.includes(il);const r=isCrateLoc?null:rwd(il);const all=Object.keys(S.col).length,totalAll=ALL.length+EXC_ITEMS.length;
+ const itemHtml=isCrateLoc?[...items].sort((a,b)=>b.r-a.r).map((c,idx)=>{const f=S.col[c.id];return`<div class="c r" style="padding:8px 12px;opacity:${f?1:.55}"><span><b>#${(idx+1).toString().padStart(2,"0")}</b> ${f?c.name:"???"} <span class="tag" style="color:${R[c.r][2]}">${R[c.r][0]}</span></span><span class="mu">Crate only ${f?"✔":""}</span></div>`}).join(""):[...items].sort((a,b)=>a.idx-b.idx).map(c=>{const f=S.col[c.id];return`<div class="c r" style="padding:8px 12px;opacity:${f?1:.55}"><span><b>#${String(c.idx).padStart(3,"0")}</b> ${f?c.name:"???"} <span class="tag" style="color:${R[c.r][2]}">${R[c.r][0]}</span>${c.ex?' <span class="tag" style="color:#f59e0b">★</span>':""}</span><span class="mu">1 in ${odds(c).toLocaleString()} ${f?"✔":""}</span></div>`}).join("");
+ return`<div class="c"><div class="r"><b>Collection Index</b><span>${all} / ${totalAll} found</span></div><div class="mu">#1 is the rarest item. Complete a location's full set for a permanent sell bonus + cash. Complete all 18 for +100% Master Collector (${S.cr.length}/18).</div></div>
+ <div class="c"><select onchange="setIl(this.value)" style="font:inherit;padding:6px;width:100%;background:var(--card);color:var(--tx)">${LOC.map((l,i)=>`<option value="${i}" ${i==il?"selected":""}>${l[0]} (${CAT[i].filter(c=>S.col[c.id]).length}/${CAT[i].length})</option>`).join("")}<option value="${LOC.length}" ${il==LOC.length?"selected":""}>✦ Crate Exclusives (${EXC_ITEMS.filter(c=>S.col[c.id]).length}/${EXC_ITEMS.length})</option></select>
+ <div class="r" style="margin-top:8px"><b>${found} / ${tot}</b><span class="${done?"ok":"mu"}">${isCrateLoc?"Diamond+ crates only":(done?"✔ Reward claimed":"Reward: +"+Math.round(r.b*100)+"% sell + "+fmt(r.c))}</span></div>
+ <div class="bar"><i style="width:${found/tot*100}%"></i></div></div>${itemHtml}`;
 }
-function mutationIndex(){const found=S.mutFound||{},n=Object.keys(found).length;
- return`<div class="c"><div class="r"><b>Mutations Index</b><span>${n} / ${MUT.length} found</span></div><div class="mu">Mutations multiply an item's raw value. Discover each by finding an item with that mutation in an auction, Mystery Crate, or login reward.</div></div>`+
- MUT.slice().sort((a,b)=>b[1]-a[1]).map(m=>{const f=found[m[0]];return`<div class="c r" style="padding:8px 12px;${f?"":"opacity:.55"}"><span><b>${m[0]}</b>${f?' <span class="tag" style="color:var(--ok)">✔ Found</span>':' <span class="tag" style="color:var(--mu)">Undiscovered</span>'}</span><b class="big" style="color:${f?"var(--ok)":"var(--mu)"}">×${m[1]}</b></div>`}).join("")}
-function idxView(){const toggle=`<div class="c r"><b>Index</b><span style="display:flex;gap:6px;flex-wrap:wrap">
- <button class="${idxMode=="col"?"on":""}" onclick="setIdxMode('col')">Collection (${Object.keys(S.col).length}/${ALL.length+EXC_ITEMS.length})</button>
- <button class="${idxMode=="mut"?"on":""}" onclick="setIdxMode('mut')">Mutations (${Object.keys(S.mutFound||{}).length}/${MUT.length})</button>
- </span></div>`;
- return toggle+(idxMode=="mut"?mutationIndex():collectionIndex())}
+function mutationIndex(){const found=S.mutFound||{},n=Object.keys(found).length;const sorted=[...MUT].sort((a,b)=>b[1]-a[1]);
+ return`<div class="c"><div class="r"><b>Mutations Index</b><span>${n} / ${MUT.length} found</span></div><div class="mu">Mutations multiply an item's raw value. Items can hold up to 3 at once — multipliers stack. ✦ = custom element animation.</div></div>`+sorted.map(m=>{const f=found[m[0]],anim=MUT_ANIM[m[0]];return`<div class="c r" style="padding:8px 12px;${f?"":"opacity:.55"}"><span><b>${m[0]}</b>${f?' <span class="tag" style="color:var(--ok)">✔ Found</span>':' <span class="tag" style="color:var(--mu)">Undiscovered</span>'}${anim?' <span class="tag" style="color:#fbbf24">✦ Animated</span>':""}</span><b class="big" style="color:${f?"var(--ok)":"var(--mu)"}">×${m[1]}</b></div>`}).join("")}
+function idxView(){const toggle=`<div class="c r"><b>Index</b><span style="display:flex;gap:6px;flex-wrap:wrap"><button class="${idxMode=="col"?"on":""}" onclick="setIdxMode('col')">Collection (${Object.keys(S.col).length}/${ALL.length+EXC_ITEMS.length})</button><button class="${idxMode=="mut"?"on":""}" onclick="setIdxMode('mut')">Mutations (${Object.keys(S.mutFound||{}).length}/${MUT.length})</button></span></div>`;return toggle+(idxMode=="mut"?mutationIndex():collectionIndex())}
 
-/* ===== CRATES, SHOP & QUESTS ===== */
+/* ============ CRATES ============ */
 const ART_P_CRATE=.0001;
-const CRATE=[
- {n:"Wooden",ic:"📦",col:"#a16207",items:1,mult:1},
- {n:"Steel",ic:"🧰",col:"#6b7280",items:2,mult:2},
- {n:"Iron",ic:"⚙️",col:"#94a3b8",items:3,mult:3},
- {n:"Gold",ic:"🎁",col:"#f59e0b",items:4,mult:4.5},
- {n:"Platinum",ic:"💎",col:"#22d3ee",items:5,mult:6},
- {n:"Diamond",ic:"💠",col:"#38bdf8",items:3,mult:10},   // Epic+
- {n:"Ruby",ic:"🔴",col:"#dc2626",items:4,mult:16},      // Epic+
- {n:"Obsidian",ic:"⬛",col:"#4b5563",items:5,mult:25},   // Epic+
- {n:"Eternal",ic:"🌟",col:"#fbbf24",items:6,mult:40,artChance:.001}  // Epic+, 0.1% artifact
-];
-const CRATE_PRICE=[1000,5000,25000,150000,750000,3000000,15000000,80000000,500000000];
+const CRATE=[{n:"Wooden",ic:"📦",col:"#a16207",items:1,mult:1},{n:"Steel",ic:"🧰",col:"#6b7280",items:2,mult:2},{n:"Iron",ic:"⚙️",col:"#94a3b8",items:3,mult:3},{n:"Gold",ic:"🎁",col:"#f59e0b",items:4,mult:4.5},{n:"Platinum",ic:"💎",col:"#22d3ee",items:5,mult:6},{n:"Diamond",ic:"💠",col:"#38bdf8",items:4,mult:10},{n:"Ruby",ic:"🔴",col:"#dc2626",items:4,mult:16},{n:"Obsidian",ic:"⬛",col:"#4b5563",items:5,mult:25},{n:"Eternal",ic:"🌟",col:"#fbbf24",items:6,mult:40,artChance:.001},{n:"Black Hole",ic:"🕳️",col:"#581c87",items:5,mult:50},{n:"Divine",ic:"👼",col:"#fde047",items:7,mult:60},{n:"Godlike",ic:"🔱",col:"#f97316",items:8,mult:75},{n:"Infinite",ic:"♾️",col:"#a3e635",items:10,mult:100,artChance:.005}];
+const CRATE_PRICE=[1000,5000,25000,150000,750000,3000000,15000000,80000000,500000000,2000000000,15000000000,100000000000,1000000000000];
 const cratePrice=t=>Math.round(CRATE_PRICE[t]*(1+S.reb*0.8));
+const CW=[[60,25,9,4,1.4,.4,.15,.05,0,0,0],[45,27,14,8,3.5,1.5,.6,.2,0,0,0],[35,26,17,12,6,2.5,1,.4,0,0,0],[22,22,20,17,10,5,2.5,1.5,0,0,0],[15,20,22,20,12,6,3,2,0,0,0],[0,0,0,48,28,14,6,3,1,0,0],[0,0,0,50,28,13,5,2.5,.8,.2,.05],[0,0,0,40,30,15,8,4.5,1.5,.5,.1],[0,0,0,25,30,20,12,7,3,1.5,.5],[0,0,0,0,0,42,30,15,8,3.5,1.5],[0,0,0,0,0,30,32,20,11,4.5,2.5],[0,0,0,0,0,18,26,24,16,10,6],[0,0,0,0,0,8,20,25,22,15,10]];
 
-/* 11 rarity weights per crate — indexes 0..10 = Common..Transcendent.
-   Diamond/Ruby/Obsidian/Eternal have zero weight below Epic (index 3). */
-const CW=[
- [60,25,9,4,1.4,.4,.15,.05,0,0,0],           // Wooden
- [45,27,14,8,3.5,1.5,.6,.2,0,0,0],           // Steel
- [35,26,17,12,6,2.5,1,.4,0,0,0],             // Iron
- [22,22,20,17,10,5,2.5,1.5,0,0,0],           // Gold
- [12,16,19,21,15,8,5,4,0,0,0],               // Platinum
- [0,0,0,60,25,10,3,1.5,.4,.1,0],             // Diamond (Epic+)
- [0,0,0,50,28,13,5,2.5,.8,.2,.05],           // Ruby    (Epic+)
- [0,0,0,40,30,15,8,4.5,1.5,.5,.1],           // Obsidian(Epic+)
- [0,0,0,25,30,20,12,7,3,1.5,.5]              // Eternal (Epic+)
+/* ============ BLACK MARKET ============ */
+const BM_ITEMS=[
+  {id:'mag',n:'Golden Magnifying Glass',ic:'🔍',basePrice:250000,desc:'Instantly appraises the current auction for free',effect:'appraise',col:'#f59e0b'},
+  {id:'lolli',n:'Lollipop Enhancer',ic:'🍭',basePrice:1500000,desc:'Next rolled item gains a guaranteed mutation',effect:'mutate',col:'#ec4899'},
+  {id:'luck1',n:'Luck Potion I',ic:'🧪',basePrice:100000,desc:'10× luck on next crate or auction',effect:'luck',mult:10,col:'#4ade80'},
+  {id:'luck2',n:'Luck Potion II',ic:'🧪',basePrice:500000,desc:'25× luck on next crate or auction',effect:'luck',mult:25,col:'#60a5fa'},
+  {id:'luck3',n:'Luck Potion III',ic:'🧪',basePrice:2500000,desc:'50× luck on next crate or auction',effect:'luck',mult:50,col:'#c084fc'},
+  {id:'embluck',n:'Emblem of Luck',ic:'🍀',basePrice:50000000,desc:'100× luck on next roll',effect:'luck',mult:100,col:'#f59e0b'},
+  {id:'emblady',n:'Emblem of Lady Luck',ic:'✨',basePrice:5000000000,desc:'1000× luck on next roll',effect:'luck',mult:1000,col:'#fbbf24'}
 ];
+function bmItemById(id){return BM_ITEMS.find(x=>x.id===id)}
+function bmPrice(item){return Math.round(item.basePrice*(1+(S.reb||0)*1.5))}
+function checkBMRefresh(){
+ const now=Date.now(),day=86400000;
+ if(!S.bmDate||now-S.bmDate>=day||!S.bmStock||!S.bmStock.length){
+  S.bmDate=now;
+  const shuffled=[...BM_ITEMS].sort(()=>Math.random()-0.5);
+  S.bmStock=shuffled.slice(0,5).map(item=>({id:item.id,qty:Math.floor(Math.random()*3)+1}));
+  save();
+ }
+}
+function buyBMItem(itemId){
+ checkBMRefresh();
+ const stock=S.bmStock.find(s=>s.id===itemId);
+ if(!stock||stock.qty<=0){toast("Out of stock!");return}
+ const item=bmItemById(itemId);if(!item)return;
+ const price=bmPrice(item);
+ if(S.money<price){toast("Not enough cash!");return}
+ S.money-=price;stock.qty--;
+ S.consumables=S.consumables||{};
+ S.consumables[itemId]=(S.consumables[itemId]||0)+1;
+ toast("Bought "+item.ic+" "+item.n+"!");
+ save();render();
+}
+function useConsumable(itemId){
+ if(!S.consumables||!S.consumables[itemId]||S.consumables[itemId]<=0)return;
+ const item=bmItemById(itemId);if(!item)return;
+ if(item.effect==='luck'){
+  const prev=S.pendingLuck||0;
+  S.pendingLuck=Math.max(prev,item.mult);
+  toast("🍀 "+(prev>=item.mult?"Already have ×"+prev+" — no change.":"×"+item.mult+" luck armed for next roll!"));
+ } else if(item.effect==='mutate'){
+  S.pendingMutation=(S.pendingMutation||0)+1;
+  toast("🍭 Next rolled item will get a mutation!");
+ } else if(item.effect==='appraise'){
+  if(!A||A.ap){toast("No unaudited auction!");return}
+  A.ap=true;S.stats.appraised++;
+  log="Appraised with Golden Magnifying Glass!";
+  toast("🔍 Auction appraised!");
+ }
+ S.consumables[itemId]--;
+ if(S.consumables[itemId]<=0)delete S.consumables[itemId];
+ save();render();
+}
+function blackMarketView(){
+ checkBMRefresh();
+ const cons=Object.entries(S.consumables||{}).filter(([_,q])=>q>0);
+ const consHtml=cons.length?`<div class="c cons-card"><b>🎒 Your Consumables</b>${cons.map(([id,q])=>{const item=bmItemById(id);if(!item)return'';return`<div class="c" style="padding:10px;margin:6px 0;background:rgba(255,255,255,.03);border-color:rgba(255,255,255,.1)"><div class="r"><span><b>${item.ic} ${item.n}</b> <span class="tag" style="color:${item.col}">×${q}</span></span></div><div class="mu" style="font-size:12px;margin-top:4px">${item.desc}</div><button class="p" style="margin-top:6px" onclick="useConsumable('${id}')">Use</button></div>`}).join('')}</div>`:'';
+ const stockHtml=(S.bmStock||[]).map(s=>{const item=bmItemById(s.id);if(!item)return'';const price=bmPrice(item);const canBuy=S.money>=price&&s.qty>0;return`<div class="c" style="padding:10px;margin:6px 0;background:rgba(255,255,255,.03);border-color:rgba(255,255,255,.1)"><div class="r"><span><b>${item.ic} ${item.n}</b></span><span class="mu">Stock: ${s.qty}</span></div><div class="mu" style="font-size:12px;margin-top:4px">${item.desc}</div><div class="r" style="margin-top:6px"><span class="mu">Price: <b class="ok">${fmt(price)}</b></span><button class="p" onclick="buyBMItem('${s.id}')" ${canBuy?'':'disabled'}>Buy</button></div></div>`}).join('');
+ const resetIn=S.bmDate?Math.max(0,86400000-(Date.now()-S.bmDate)):0;
+ return`<div class="c bm-card"><div class="r"><b style="font-size:18px">🕶️ Hank-Guy's Black Market</b><span class="mu" style="color:#c0a0d0">Restocks in ${fmtTime(resetIn)}</span></div><div style="margin-top:6px;font-size:13px;opacity:.85;font-style:italic">"Psst... over here. Got some things that might interest ya."</div></div>
+ ${S.pendingLuck?`<div class="c ok" style="text-align:center"><b>🍀 ${S.pendingLuck}× Luck Armed</b><div class="mu">Your next crate open or auction win consumes this.</div></div>`:''}
+ ${S.pendingMutation?`<div class="c ok" style="text-align:center"><b>🍭 Pending Mutation ×${S.pendingMutation}</b><div class="mu">Next rolled item will get a guaranteed mutation.</div></div>`:''}
+ ${consHtml}
+ <div class="c bm-card"><b>📦 Today's Stock</b>${stockHtml}</div>`;
+}
 
+/* ============ QUESTS ============ */
 const QK=["wins","sold","earn","upg","setc"];
 const blankQ=()=>{const o={};QK.forEach(k=>o[k]=0);return o};
 const QS={
- d:{n:"Daily",ms:864e5,rew:{0:2},quests:[
-   {k:"wins",g:3,t:"Win 3 auctions"},
-   {k:"sold",g:6,t:"Sell 6 items"},
-   {k:"earn",g:20000,t:"Earn $20,000 from sales"}]},
- w:{n:"Weekly",ms:6048e5,rew:{1:1,2:1},quests:[
-   {k:"wins",g:20,t:"Win 20 auctions"},
-   {k:"sold",g:40,t:"Sell 40 items"},
-   {k:"earn",g:400000,t:"Earn $400,000 from sales"}]},
- m:{n:"Monthly",ms:2592e6,rew:{3:1,4:1},quests:[
-   {k:"wins",g:90,t:"Win 90 auctions"},
-   {k:"upg",g:60,t:"Perform 60 item upgrades"},
-   {k:"earn",g:3000000,t:"Earn $3,000,000 from sales"}]}};
+ d:{n:"Daily",ms:864e5,rew:{0:2},quests:[{k:"wins",g:3,t:"Win 3 auctions"},{k:"sold",g:6,t:"Sell 6 items"},{k:"earn",g:20000,t:"Earn $20,000 from sales"}]},
+ w:{n:"Weekly",ms:6048e5,rew:{1:1,2:1},quests:[{k:"wins",g:20,t:"Win 20 auctions"},{k:"sold",g:40,t:"Sell 40 items"},{k:"earn",g:400000,t:"Earn $400,000 from sales"}]},
+ m:{n:"Monthly",ms:2592e6,rew:{3:1,4:1},quests:[{k:"wins",g:90,t:"Win 90 auctions"},{k:"upg",g:60,t:"Perform 60 item upgrades"},{k:"earn",g:3000000,t:"Earn $3,000,000 from sales"}]}};
 function bump(k,v=1){[S.dq,S.wq,S.mq].forEach(o=>{if(o&&(k in o))o[k]+=v})}
-function checkResets(){const now=Date.now();
- if(!S.dt||now-S.dt>=QS.d.ms){S.dt=now;S.dq=blankQ();S.dc=0}
- if(!S.wt||now-S.wt>=QS.w.ms){S.wt=now;S.wq=blankQ();S.wc=0}
- if(!S.mt||now-S.mt>=QS.m.ms){S.mt=now;S.mq=blankQ();S.mc=0}}
+function checkResets(){const now=Date.now();if(!S.dt||now-S.dt>=QS.d.ms){S.dt=now;S.dq=blankQ();S.dc=0}if(!S.wt||now-S.wt>=QS.w.ms){S.wt=now;S.wq=blankQ();S.wc=0}if(!S.mt||now-S.mt>=QS.m.ms){S.mt=now;S.mq=blankQ();S.mc=0}}
 function fmtTime(ms){if(ms<0)ms=0;const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);return d?d+"d "+h+"h":h+"h "+m+"m"}
 function toast(msg){const d=document.createElement("div");d.id="toast";d.textContent=msg;document.body.appendChild(d);setTimeout(()=>d.remove(),2800)}
-function claimSet(p){const Q=QS[p],tr=p=="d"?S.dq:p=="w"?S.wq:S.mq,ck=p=="d"?"dc":p=="w"?"wc":"mc";
- if(S[ck])return;if(!Q.quests.every(q=>tr[q.k]>=q.g))return;
- S[ck]=1;const names=[];
- Object.entries(Q.rew).forEach(([t,n])=>{S.crates[t]=(S.crates[t]||0)+n;names.push(n+"× "+CRATE[t].ic+" "+CRATE[t].n)});
- log="🎉 "+Q.n+" quests complete! Got "+names.join(" + ");
- toast("🎉 "+Q.n+" quests complete! "+names.join(" + "));
- render()}
-function questBlock(p){const Q=QS[p],tr=p=="d"?S.dq:p=="w"?S.wq:S.mq,ck=p=="d"?"dc":p=="w"?"wc":"mc";
- const done=Q.quests.filter(q=>tr[q.k]>=q.g).length,allDone=done==Q.quests.length;
- const rew=Object.entries(Q.rew).map(([t,n])=>n+"× "+CRATE[t].ic+" "+CRATE[t].n).join(" + ");
- const left=fmtTime(Q.ms-(Date.now()-S[p=="d"?"dt":p=="w"?"wt":"mt"]));
- return`<div class="c"><div class="r"><b>${Q.n} Quests</b><span class="mu">${done}/${Q.quests.length} done · resets in ${left}</span></div>`+
- Q.quests.map(q=>{const v=Math.min(tr[q.k],q.g);return`<div style="margin-top:8px">${q.t} <span class="${v>=q.g?"ok":"mu"}">${q.k=="earn"?fmt(v)+" / "+fmt(q.g):v+" / "+q.g}</span><div class="bar"><i style="width:${v/q.g*100}%"></i></div></div>`}).join("")+
- `<div class="r" style="margin-top:10px"><span class="mu">Complete all → ${rew}</span><button class="${allDone&&!S[ck]?"p":""}" onclick="claimSet('${p}')" ${S[ck]?"disabled":allDone?"":"disabled"}>${S[ck]?"Claimed ✔":"Claim"}</button></div></div>`}
+function claimSet(p){const Q=QS[p],tr=p=="d"?S.dq:p=="w"?S.wq:S.mq,ck=p=="d"?"dc":p=="w"?"wc":"mc";if(S[ck])return;if(!Q.quests.every(q=>tr[q.k]>=q.g))return;S[ck]=1;const names=[];Object.entries(Q.rew).forEach(([t,n])=>{S.crates[t]=(S.crates[t]||0)+n;names.push(n+"× "+CRATE[t].ic+" "+CRATE[t].n)});log="🎉 "+Q.n+" quests complete! Got "+names.join(" + ");toast("🎉 "+Q.n+" quests complete! "+names.join(" + "));render()}
+function questBlock(p){const Q=QS[p],tr=p=="d"?S.dq:p=="w"?S.wq:S.mq,ck=p=="d"?"dc":p=="w"?"wc":"mc";const done=Q.quests.filter(q=>tr[q.k]>=q.g).length,allDone=done==Q.quests.length;const rew=Object.entries(Q.rew).map(([t,n])=>n+"× "+CRATE[t].ic+" "+CRATE[t].n).join(" + ");const left=fmtTime(Q.ms-(Date.now()-S[p=="d"?"dt":p=="w"?"wt":"mt"]));return`<div class="c"><div class="r"><b>${Q.n} Quests</b><span class="mu">${done}/${Q.quests.length} · resets in ${left}</span></div>`+Q.quests.map(q=>{const v=Math.min(tr[q.k],q.g);return`<div style="margin-top:8px">${q.t} <span class="${v>=q.g?"ok":"mu"}">${q.k=="earn"?fmt(v)+" / "+fmt(q.g):v+" / "+q.g}</span><div class="bar"><i style="width:${v/q.g*100}%"></i></div></div>`}).join("")+`<div class="r" style="margin-top:10px"><span class="mu">Complete all → ${rew}</span><button class="${allDone&&!S[ck]?"p":""}" onclick="claimSet('${p}')" ${S[ck]?"disabled":allDone?"":"disabled"}>${S[ck]?"Claimed ✔":"Claim"}</button></div></div>`}
 
-/* crateItem — now includes crate-exclusive items when rarity matches */
-function crateItem(t){
- const ri=pickW(CW[t]);
- const regular = ALL.filter(c=>!c.ex && !c.crateOnly && c.r===ri);
- const exc = EXC_ITEMS.filter(c=>c.r===ri);
- const pool = regular.concat(exc);
- const c = pool.length ? pk(pool) : {name:pk(NOUN), id:null};
- const mut = Math.random()<.3 ? pk(MUT) : null;
- const sz = SZ[pickW(SZ.map(s=>s[2]))];
- const wt = +(sz[1]*(ri+1)*(0.6+Math.random()*0.5)).toFixed(1); // wider range for wt multiplier variety
- const v = Math.round(am(2)*R[ri][1]*(mut?mut[1]:1)*sz[1]*CRATE[t].mult*(.85+Math.random()*.3));
- return {id:S.id++, name:c.name, cid:c.id, ex:0, crateOnly:!!c.crateOnly, r:ri, mut:mut?mut[0]:null, sz:sz[0], wt, v, lvl:0};
+/* ============ CRATE ITEM GEN (with luck + pending mutation) ============ */
+let _rollLuck=0;
+function applyLuck(weights,luck){if(!luck||luck<=1)return weights;return weights.map((w,r)=>r===0?w:w*luck)}
+function consumeLuckForRoll(){
+ if(S.pendingLuck&&S.pendingLuck>0){
+  _rollLuck=S.pendingLuck;
+  const m=S.pendingLuck;
+  S.pendingLuck=0;
+  toast("🍀 ×"+m+" luck applied!");
+  save();
+  return true;
+ }
+ return false;
 }
-
-/* ===== SPIN REVEAL ===== */
-function fakeItem(t){const ri=pickW(CW[t]||CW[0]);
+function crateItem(t){
+ const weights=_rollLuck>0?applyLuck(CW[t],_rollLuck):CW[t];
+ const ri=pickW(weights);
  const regular=ALL.filter(c=>!c.ex&&!c.crateOnly&&c.r===ri);
  const exc=EXC_ITEMS.filter(c=>c.r===ri);
  const pool=regular.concat(exc);
- const c=pool.length?pk(pool):{name:pk(NOUN),r:ri};
- const mut=Math.random()<.3?pk(MUT):null;
+ const c=pool.length?pk(pool):{name:pk(NOUN),id:null};
+ const muts=rollMuts();
+ if(S.pendingMutation&&S.pendingMutation>0){muts.push(pickMutWeighted());S.pendingMutation--;}
+ const mm=mutMultOf(muts);
  const sz=SZ[pickW(SZ.map(s=>s[2]))];
- return{name:c.name,r:c.r,mut:mut?mut[0]:null,sz:sz[0]}}
-function poolForRarity(r){
- const out=[];
- for(let i=0;i<18;i++){
-  const rr=Math.max(0,Math.min(10,r+pk([-2,-1,-1,0,0,1,1,2])));
-  const a=ALL.filter(c=>!c.ex&&!c.crateOnly&&c.r===rr);
-  const b=EXC_ITEMS.filter(c=>c.r===rr);
-  const pool=a.concat(b);
-  const base=pool.length?pk(pool):{name:pk(NOUN)};
-  const mut=Math.random()<.35?pk(MUT):null;
-  const sz=SZ[pickW(SZ.map(s=>s[2]))];
-  out.push({name:base.name,r:rr,mut:mut?mut[0]:null,sz:sz[0]});
- }
- return out;
+ const wt=+(sz[1]*(ri+1)*(0.6+Math.random()*0.5)).toFixed(1);
+ const v=Math.round(am(2)*R[ri][1]*mm*sz[1]*CRATE[t].mult*(.85+Math.random()*.3));
+ return{id:S.id++,name:c.name,cid:c.id,ex:0,crateOnly:!!c.crateOnly,r:ri,muts,mut:muts[0]||null,sz:sz[0],wt,v,lvl:0};
 }
-function cardHTML(it,cls){const col=R[it.r][2];
- return`<div class="sp-card${cls?" "+cls:""}" style="border-color:${col}">
-  <div class="rar" style="color:${col}">${R[it.r][0]}</div>
-  <b>${it.name}</b>
-  ${it.mut?`<div style="font-size:10px;color:#fbbf24;font-weight:700">✦ ${it.mut}</div>`:""}
-  <div style="font-size:9.5px;opacity:.55">${it.sz}</div></div>`}
+function fakeItem(t){const ri=pickW(CW[t]||CW[0]);const regular=ALL.filter(c=>!c.ex&&!c.crateOnly&&c.r===ri),exc=EXC_ITEMS.filter(c=>c.r===ri);const pool=regular.concat(exc),c=pool.length?pk(pool):{name:pk(NOUN),r:ri};const muts=Math.random()<.35?[pickMutWeighted()]:[];const sz=SZ[pickW(SZ.map(s=>s[2]))];return{name:c.name,r:c.r,muts,mut:muts[0]||null,sz:sz[0]}}
+function poolForRarity(r){const out=[];for(let i=0;i<18;i++){const rr=Math.max(0,Math.min(10,r+pk([-2,-1,-1,0,0,1,1,2])));const a=ALL.filter(c=>!c.ex&&!c.crateOnly&&c.r===rr),b=EXC_ITEMS.filter(c=>c.r===rr);const pool=a.concat(b),base=pool.length?pk(pool):{name:pk(NOUN)};const muts=Math.random()<.35?[pickMutWeighted()]:[];const sz=SZ[pickW(SZ.map(s=>s[2]))];out.push({name:base.name,r:rr,muts,mut:muts[0]||null,sz:sz[0]})}return out}
+function cardHTML(it,cls){const col=R[it.r][2];const muts=mutsOf(it);const mutHtml=muts.map(m=>`<div class="mut-tag">✦ ${m}</div>`).join('');return`<div class="sp-card${cls?" "+cls:""}" style="border-color:${col}"><div class="rar" style="color:${col}">${R[it.r][0]}</div><b>${it.name}</b>${mutHtml}<div style="font-size:9.5px;opacity:.55">${it.sz}</div></div>`}
 function closeSpin(){const d=document.getElementById("sp");if(d)d.remove()}
+function triggerRarityEffect(rarity,parent){if(rarity===8){SFX.omega();vfx('omega',parent)}else if(rarity===9){SFX.primordial();vfx('primordial',parent)}else if(rarity===10){SFX.transcendent();vfx('transcendent',parent)}}
+function mutAnimFor(it){const muts=mutsOf(it);for(const m of MUT_PRIORITY){if(muts.includes(m))return MUT_ANIM[m]}return null}
+function triggerMutEffect(kind,parent){const sfxMap={flame:SFX.flame,wind:SFX.wind,earth:SFX.earth,water:SFX.water,master_element:SFX.masterElement,dawn_night:SFX.dawnNight,dawn_morning:SFX.dawnMorning};if(sfxMap[kind])sfxMap[kind]();vfx(kind,parent)}
 function spinModal(o){
  closeSpin();
  const N=60,WINI=47,CWp=108,GP=10,STEP=CWp+GP;
  const reel=[];for(let i=0;i<N;i++)reel.push(i===WINI?o.winner:pk(o.pool));
  const d=document.createElement("div");d.id="sp";
- d.innerHTML=`<div class="sp-title">${o.title}</div><div class="sp-sub">${o.sub}</div>
-  <div class="sp-wrap"><div class="sp-view"><div class="sp-strip">${reel.map(x=>cardHTML(x)).join("")}</div><div class="sp-fade"></div><div class="sp-marker"></div></div></div>
-  <div id="spres" style="min-height:58px;width:min(640px,96vw);display:flex;align-items:center;justify-content:center"></div>
-  <button id="spskip" style="min-width:170px">Skip ⏭</button>`;
+ d.innerHTML=`<div class="sp-title">${o.title}</div><div class="sp-sub">${o.sub}</div><div class="sp-wrap"><div class="sp-view"><div class="sp-strip">${reel.map(x=>cardHTML(x)).join("")}</div><div class="sp-fade"></div><div class="sp-marker"></div></div></div><div id="spres" style="min-height:58px;width:min(640px,96vw);display:flex;align-items:center;justify-content:center"></div><button id="spskip" style="min-width:170px">Skip ⏭</button>`;
  document.body.appendChild(d);
  const view=d.querySelector(".sp-view"),strip=d.querySelector(".sp-strip"),res=d.querySelector("#spres"),skip=d.querySelector("#spskip");
- const vw=view.clientWidth;
- const target=WINI*STEP+CWp/2-vw/2+(Math.random()*36-18);
+ const vw=view.clientWidth,target=WINI*STEP+CWp/2-vw/2+(Math.random()*36-18);
  let done=false;
- const fin=()=>{
-  if(done)return;done=true;
-  strip.style.transition="none";
-  strip.style.transform=`translateX(${-target}px)`;
-  const wc=strip.children[WINI];
-  if(wc){wc.classList.add("win");wc.style.boxShadow=`0 0 28px ${R[o.winner.r][2]}`}
-  res.innerHTML=o.resultHTML(o.winner);
-  skip.textContent="Collect ✔";
-  skip.onclick=()=>{closeSpin();o.onDone&&o.onDone()}};
- strip.style.transform="translateX(0)";
- strip.style.transition="none";
- void strip.offsetWidth;
+ const fin=()=>{if(done)return;done=true;strip.style.transition="none";strip.style.transform=`translateX(${-target}px)`;const wc=strip.children[WINI];if(wc){wc.classList.add("win");wc.style.boxShadow=`0 0 28px ${R[o.winner.r][2]}`}res.innerHTML=o.resultHTML(o.winner);skip.textContent="Collect ✔";skip.onclick=()=>{closeSpin();o.onDone&&o.onDone()};const mutAnim=mutAnimFor(o.winner);if(mutAnim){triggerMutEffect(mutAnim,d)}else{triggerRarityEffect(o.winner.r,d)}};
+ strip.style.transform="translateX(0)";strip.style.transition="none";void strip.offsetWidth;
  strip.style.transition="transform 5.4s cubic-bezier(.06,.72,.05,1)";
  requestAnimationFrame(()=>requestAnimationFrame(()=>{strip.style.transform=`translateX(${-target}px)`}));
  strip.addEventListener("transitionend",e=>{if(e.target===strip)fin()});
@@ -412,342 +469,202 @@ function spinModal(o){
 function openCrate(t,all){
  if(!S.crates[t])return;
  const n=Math.min(all?S.crates[t]:1,S.crates[t]);S.crates[t]-=n;
- const C=CRATE[t],got=[];let art=-1;
- const artChance = C.artChance || ART_P_CRATE;
- for(let c=0;c<n;c++){
-  for(let i=0;i<C.items;i++){const it=crateItem(t);markMutOf(it);S.inv.push(it);if(it.cid)S.col[it.cid]=1;got.push(it)}
-  if(Math.random()<artChance && art<0){const l=[0,1,2].filter(i=>!S.art.includes(i));if(l.length)art=pk(l)}
- }
- if(art>=0)S.art.push(art);
- chk();save();render();
- if(n===1){
-  const head=got.reduce((a,b)=>R[b.r][1]>R[a.r][1]?b:a,got[0]);
-  const acPct = (artChance*100).toFixed(artChance>=.001?1:2);
-  spinModal({title:C.ic+" "+C.n+" Crate",
-   sub:C.items+" item"+(C.items>1?"s":"")+" · "+acPct+"% artifact chance",
-   winner:head,pool:Array.from({length:16},()=>fakeItem(t)),
-   resultHTML:it=>`<div><div style="font-size:11px;letter-spacing:1.5px;opacity:.65">YOU UNBOXED</div>
-     <div style="font-size:21px;font-weight:700;color:${R[it.r][2]};text-shadow:0 0 18px ${R[it.r][2]}">${it.name}</div>
-     <div style="font-size:13px;opacity:.85">${R[it.r][0]}${it.mut?" · ✦ "+it.mut:""} · ${it.sz} · ${fmt(it.v)}</div></div>`,
-   onDone:()=>showCrateResult(t,got,art,n)});
- } else showCrateResult(t,got,art,n)}
+ const luckApplied=consumeLuckForRoll();
+ try{
+  const C=CRATE[t],got=[];let art=-1;
+  const artChance=C.artChance||ART_P_CRATE;
+  for(let c=0;c<n;c++){
+   for(let i=0;i<C.items;i++){const it=crateItem(t);markMutOf(it);S.inv.push(it);if(it.cid)S.col[it.cid]=1;got.push(it)}
+   if(Math.random()<artChance&&art<0){const l=[0,1,2].filter(i=>!S.art.includes(i));if(l.length)art=pk(l)}
+  }
+  if(art>=0)S.art.push(art);
+  chk();save();render();
+  if(n===1){
+   const head=got.reduce((a,b)=>R[b.r][1]>R[a.r][1]?b:a,got[0]);
+   const acPct=(artChance*100).toFixed(artChance>=.001?1:2);
+   spinModal({title:C.ic+" "+C.n+" Crate"+(luckApplied?" 🍀":""),sub:C.items+" item"+(C.items>1?"s":"")+" · "+acPct+"% artifact chance",
+    winner:head,pool:Array.from({length:16},()=>fakeItem(t)),
+    resultHTML:it=>{const muts=mutsOf(it);return`<div><div style="font-size:11px;letter-spacing:1.5px;opacity:.65">YOU UNBOXED</div><div style="font-size:21px;font-weight:700;color:${R[it.r][2]};text-shadow:0 0 18px ${R[it.r][2]}">${it.name}</div><div style="font-size:13px;opacity:.85">${R[it.r][0]}${muts.length?" · ✦ "+muts.join(" · "):""} · ${it.sz} · ${fmt(it.v)}</div></div>`},
+    onDone:()=>showCrateResult(t,got,art,n)});
+  } else {
+   showCrateResult(t,got,art,n);
+   const maxR=got.reduce((m,x)=>Math.max(m,x.r),0);
+   if(maxR>=8){const cmEl=document.getElementById('cm');if(cmEl)setTimeout(()=>triggerRarityEffect(maxR,cmEl),50)}
+  }
+ } finally { _rollLuck=0; }
+}
 
-function showCrateResult(t,got,art,n){const C=CRATE[t];let d=document.getElementById("cm");if(d)d.remove();
- d=document.createElement("div");d.id="cm";d.style.cssText="position:fixed;inset:0;z-index:98;background:#000a;display:flex;align-items:center;justify-content:center;padding:12px";
- d.innerHTML=`<div class="c" style="width:min(520px,100%);max-height:88vh;overflow:auto;margin:0">
-  <div class="r"><b>${C.ic} ${C.n} Crate${n>1?" ×"+n:""}</b><span class="mu">${got.length} item${got.length>1?"s":""}</span></div>
-  ${got.map(it=>`<div class="c" style="padding:8px 10px;margin:6px 0"><div class="r"><b>${it.name}</b><span>${tag(it)}</span></div>${multView(it)}</div>`).join("")}
-  ${art>=0?`<div class="c ok" style="text-align:center"><b>✨ ARTIFACT: ${ARTS[art][0]} ✨</b><div class="mu">Click Collect to reveal it!</div></div>`:""}
-  <button class="p" style="width:100%" onclick="closeCrate(${art})">Collect</button></div>`;
- document.body.appendChild(d)}
+function showCrateResult(t,got,art,n){const C=CRATE[t];let d=document.getElementById("cm");if(d)d.remove();d=document.createElement("div");d.id="cm";d.style.cssText="position:fixed;inset:0;z-index:98;background:#000a;display:flex;align-items:center;justify-content:center;padding:12px";d.innerHTML=`<div class="c" style="width:min(520px,100%);max-height:88vh;overflow:auto;margin:0"><div class="r"><b>${C.ic} ${C.n} Crate${n>1?" ×"+n:""}</b><span class="mu">${got.length} item${got.length>1?"s":""}</span></div>${got.map(it=>`<div class="c" style="padding:8px 10px;margin:6px 0"><div class="r"><b>${it.name}</b><span>${tag(it)}</span></div>${multView(it)}</div>`).join("")}${art>=0?`<div class="c ok" style="text-align:center"><b>✨ ARTIFACT: ${ARTS[art][0]} ✨</b><div class="mu">Click Collect to reveal it!</div></div>`:""}<button class="p" style="width:100%" onclick="closeCrate(${art})">Collect</button></div>`;document.body.appendChild(d)}
 function closeCrate(art){const d=document.getElementById("cm");if(d)d.remove();if(art>=0)showArt(art);render()}
 function buyCrate(t){const p=cratePrice(t);if(S.money<p)return;S.money-=p;S.crates[t]=(S.crates[t]||0)+1;toast("Bought 1× "+CRATE[t].ic+" "+CRATE[t].n+" for "+fmt(p));render()}
 function buyCrateAll(t){const p=cratePrice(t)*5;if(S.money<p)return;S.money-=p;S.crates[t]=(S.crates[t]||0)+5;toast("Bought 5× "+CRATE[t].ic+" "+CRATE[t].n+" for "+fmt(p));render()}
 function crateView(){const tot=S.crates.reduce((a,b)=>a+b,0);
- return`<div class="c"><div class="r"><b>Mystery Crates</b><span>${tot} unopened</span></div><div class="mu">Daily / Weekly / Monthly quests award free crates, or buy them below. Diamond+ crates drop only Epic or higher and can roll <b>Omega</b>, <b>Primordial</b> or <b>Transcendent</b> exclusives. Each crate has 0.01% artifact chance (Eternal: 0.1%). Single crates open with a CS2-style spin.</div></div>`+
- CRATE.map((c,i)=>{
-  const p=cratePrice(i),canBuy=S.money>=p;
-  const artChance = c.artChance || ART_P_CRATE;
-  const acPct = (artChance*100).toFixed(artChance>=.001?1:2);
-  const oddsLabel = CW[i].map((w,r)=>w>0?R[r][0].slice(0,3)+" "+Math.round(w)+"%":null).filter(Boolean).join(" · ");
-  return`<div class="c" style="--g:${c.col};${S.crates[i]?"":"opacity:.75"}">
-   <div class="r"><span style="display:flex;gap:10px;align-items:center">
-     <span class="crt-ic" style="--g:${c.col}">${c.ic}</span>
-     <span class="big">${c.n} Crate</span></span>
-     <span class="tag" style="color:${c.col}">×${S.crates[i]}</span></div>
-   <div class="mu" style="margin-top:6px">${c.items} item${c.items>1?"s":""} · value ×${c.mult} · ${acPct}% artifact · odds: ${oddsLabel}</div>
-   <div class="r" style="margin-top:8px">
-     <span class="mu">Shop: <b class="ok">${fmt(p)}</b></span>
-     <span style="display:flex;gap:6px;flex-wrap:wrap">
-       <button class="p" onclick="openCrate(${i},0)" ${S.crates[i]?"":"disabled"}>Open</button>
-       ${S.crates[i]>1?`<button onclick="openCrate(${i},1)">All (${S.crates[i]})</button>`:""}
-       <button onclick="buyCrate(${i})" ${canBuy?"":"disabled"} style="border-color:var(--ok);color:var(--ok)">Buy ${fmt(p)}</button>
-       <button onclick="buyCrateAll(${i})" ${S.money>=p*5?"":"disabled"}>×5</button>
-     </span>
-   </div>
-  </div>`}).join("")}
+ return`<div class="c"><div class="r"><b>Mystery Crates</b><span>${tot} unopened</span></div><div class="mu">Diamond–Eternal drop Epic+; Black Hole, Divine, Godlike & Infinite drop Mythic+ and are super expensive. Crate-only exclusives (Omega, Primordial, Transcendent) drop from Diamond+ crates. Artifact: 0.01% standard · 0.1% Eternal · 0.5% Infinite.</div></div>`+
+ CRATE.map((c,i)=>{const p=cratePrice(i),canBuy=S.money>=p;const artChance=c.artChance||ART_P_CRATE,acPct=(artChance*100).toFixed(artChance>=.001?1:2);const oddsLabel=CW[i].map((w,r)=>w>0?R[r][0].slice(0,3)+" "+Math.round(w)+"%":null).filter(Boolean).join(" · ");const tier=i>=9?"Mythic+":i>=5?"Epic+":"All";return`<div class="c" style="--g:${c.col};${S.crates[i]?"":"opacity:.75"}"><div class="r"><span style="display:flex;gap:10px;align-items:center"><span class="crt-ic" style="--g:${c.col}">${c.ic}</span><span class="big">${c.n} <span class="mu" style="font-size:11px;font-weight:400">${tier}</span></span></span><span class="tag" style="color:${c.col}">×${S.crates[i]}</span></div><div class="mu" style="margin-top:6px">${c.items} item${c.items>1?"s":""} · value ×${c.mult} · ${acPct}% artifact · odds: ${oddsLabel}</div><div class="r" style="margin-top:8px"><span class="mu">Shop: <b class="ok">${fmt(p)}</b></span><span style="display:flex;gap:6px;flex-wrap:wrap"><button class="p" onclick="openCrate(${i},0)" ${S.crates[i]?"":"disabled"}>Open</button>${S.crates[i]>1?`<button onclick="openCrate(${i},1)">All (${S.crates[i]})</button>`:""}<button onclick="buyCrate(${i})" ${canBuy?"":"disabled"} style="border-color:var(--ok);color:var(--ok)">Buy ${fmt(p)}</button><button onclick="buyCrateAll(${i})" ${S.money>=p*5?"":"disabled"}>×5</button></span></div></div>`}).join("")}
 
-function revealItem(id){const it=S.inv.find(i=>i.id==id);if(!it||!it.myst||it.rev)return;
- spinModal({title:"❓ Mystery Item",sub:"What's inside?",
-  winner:it,pool:poolForRarity(it.r),
-  resultHTML:x=>`<div><div style="font-size:11px;letter-spacing:1.5px;opacity:.65">REVEALED</div>
-    <div style="font-size:21px;font-weight:700;color:${R[x.r][2]};text-shadow:0 0 18px ${R[x.r][2]}">${x.name}</div>
-    <div style="font-size:13px;opacity:.85">${R[x.r][0]}${x.mut?" · ✦ "+x.mut:""} · ${x.sz} · ${fmt(price(x))}</div></div>`,
-  onDone:()=>{it.rev=1;save();render()}})}
+function revealItem(id){const it=S.inv.find(i=>i.id==id);if(!it||!it.myst||it.rev)return;spinModal({title:"❓ Mystery Item",sub:"What's inside?",winner:it,pool:poolForRarity(it.r),resultHTML:x=>{const muts=mutsOf(x);return`<div><div style="font-size:11px;letter-spacing:1.5px;opacity:.65">REVEALED</div><div style="font-size:21px;font-weight:700;color:${R[x.r][2]};text-shadow:0 0 18px ${R[x.r][2]}">${x.name}</div><div style="font-size:13px;opacity:.85">${R[x.r][0]}${muts.length?" · ✦ "+muts.join(" · "):""} · ${x.sz} · ${fmt(price(x))}</div></div>`},onDone:()=>{it.rev=1;save();render()}})}
 
-/* ===== MULT BREAKDOWN (now includes weight multiplier) ===== */
-const wm = it => 1 + Math.min(2, (it.wt||0)/200); // 1× at 0kg, 2× at 200kg, 3× at 400kg (capped)
+const wm=it=>1+Math.min(2,(it.wt||0)/200);
 function multView(it){
- const mm=it.mut?MUT.find(m=>m[0]==it.mut):null;
- const sm=SZ.find(s=>s[0]==it.sz)||["Normal",1];
- const gm=/^(\d+)-/.exec(it.cid||"");const lc=gm?+gm[1]:S.loc;
- const locM=LOC[lc]?LOC[lc][2]:1;
- const mut=mm?mm[0]+" ×"+mm[1]:"none";
- return`<div class="mu" style="font-size:12px;margin-top:3px;line-height:1.5">Base ${fmt(R[it.r][1])} · Mut ${mut} · Size ${it.sz} ×${sm[1]} · Loc ×${locM}${it.ex?" · ★ ×3":""}${it.myst?" · ❓ ×"+it.mv.toFixed(1):""}${it.crateOnly?' · <span style="color:#fbbf24;font-weight:700">✦ Crate</span>':""}<br>Raw ${fmt(it.v)} · Wt ${it.wt}kg ×${wm(it).toFixed(2)} → Lvl ×${lm(it.lvl).toFixed(2)} · Tongue ×${um(3).toFixed(2)} · Rebirth ×${rm().toFixed(2)} · Artifact ×${am(0).toFixed(2)} · Ach ×${(1+AB().sell/100).toFixed(2)} = <b class="ok">${fmt(price(it))}</b></div>`}
+ const muts=mutsOf(it);const mm=muts.reduce((p,m)=>{const e=MUT.find(x=>x[0]===m);return p*(e?e[1]:1)},1);
+ const mutDisplay=muts.length?muts.map(m=>{const e=MUT.find(x=>x[0]===m);return `${m} ×${e?e[1]:1}`}).join(" + ")+(muts.length>1?` (total ×${mm.toFixed(2)})`:""):"none";
+ const sm=SZ.find(s=>s[0]==it.sz)||["Normal",1];const gm=/^(\d+)-/.exec(it.cid||"");const lc=gm?+gm[1]:S.loc;const locM=LOC[lc]?LOC[lc][2]:1;
+ return`<div class="mu" style="font-size:12px;margin-top:3px;line-height:1.5">Base ${fmt(R[it.r][1])} · Muts ${mutDisplay} · Size ${it.sz} ×${sm[1]} · Loc ×${locM}${it.ex?" · ★ ×3":""}${it.myst?" · ❓ ×"+it.mv.toFixed(1):""}${it.crateOnly?' · <span style="color:#fbbf24;font-weight:700">✦ Crate</span>':""}<br>Raw ${fmt(it.v)} · Wt ${it.wt}kg ×${wm(it).toFixed(2)} → Lvl ×${lm(it.lvl).toFixed(2)} · Tongue ×${um(3).toFixed(2)} · Rebirth ×${rm().toFixed(2)} · Artifact ×${am(0).toFixed(2)} · Ach ×${(1+AB().sell/100).toFixed(2)} = <b class="ok">${fmt(price(it))}</b></div>`}
 
-/* ===== REWARDS ===== */
-const STREAK=[
- {t:"$5K + Wooden",cash:5000,crate:{0:1}},
- {t:"$15K + Wooden",cash:15000,crate:{0:1}},
- {t:"$40K + Steel",cash:40000,crate:{1:1}},
- {t:"Rare+ Item + $60K",cash:60000,item:2},
- {t:"$120K + Iron",cash:120000,crate:{2:1}},
- {t:"$300K + Gold",cash:300000,crate:{3:1}},
- {t:"$1M + Platinum + Legendary+ Item",cash:1e6,crate:{4:1},item:4}];
-function streakState(){const now=Date.now(),gap=now-S.rw.st;
- const broke=!!S.rw.st&&gap>=2*864e5;
- const claimable=gap>=864e5;
- let next=1;
- if(S.rw.sd>0&&!broke)next=S.rw.sd>=7?1:S.rw.sd+1;
- return{claimable,broke,next}}
-function rwClaimable(){const now=Date.now();let n=0;
- if(now-S.rw.dt>=864e5)n++;
- if(now-S.rw.mt>=2592e6)n++;
- if(streakState().claimable)n++;
- return n}
-function makeRewardItem(minR){
- const t=Math.max(3,S.loc),ri=Math.min(10,minR+Math.floor(Math.random()*3));
- const pool=ALL.filter(c=>!c.ex&&!c.crateOnly&&c.r===ri);
- const c=pool.length?pk(pool):{name:pk(NOUN),id:null};
- const mut=Math.random()<.6?pk(MUT):null,sz=SZ[pickW(SZ.map(s=>s[2]))];
- const wt=+(sz[1]*(ri+1)*(0.6+Math.random()*0.4)).toFixed(1);
- const v=Math.round(R[ri][1]*(mut?mut[1]:1)*sz[1]*LOC[t][2]*2);
- return{id:S.id++,name:c.name,cid:c.id,ex:0,r:ri,mut:mut?mut[0]:null,sz:sz[0],wt,v,lvl:0}}
-function claimDaily(){const now=Date.now();if(now-S.rw.dt<864e5)return;
- const cash=Math.max(20000,Math.round(S.q.sales*.003));
- S.money+=cash;S.crates[0]=(S.crates[0]||0)+1;S.rw.dt=now;
- log="📅 Daily reward: "+fmt(cash)+" + 1× Wooden Crate";
- toast("📅 Daily reward claimed! "+fmt(cash)+" + Wooden Crate");
- save();render()}
-function claimMonthly(){const now=Date.now();if(now-S.rw.mt<2592e6)return;
- const cash=Math.max(250000,Math.round(S.q.sales*.02));
- S.money+=cash;S.crates[3]=(S.crates[3]||0)+1;S.rw.mt=now;
- log="📆 Monthly reward: "+fmt(cash)+" + 1× Gold Crate";
- toast("📆 Monthly reward claimed! "+fmt(cash)+" + Gold Crate");
- save();render()}
-function claimStreak(){const st=streakState();if(!st.claimable)return;
- const day=st.next,rew=STREAK[day-1];
- const cash=Math.round(rew.cash*(1+S.reb));
- S.money+=cash;
- const parts=[fmt(cash)];
- if(rew.crate)Object.entries(rew.crate).forEach(([t,n])=>{S.crates[t]=(S.crates[t]||0)+n;parts.push(n+"× "+CRATE[t].ic+" "+CRATE[t].n)});
- if(rew.item){const it=makeRewardItem(rew.item);markMutOf(it);S.inv.push(it);if(it.cid)S.col[it.cid]=1;parts.push(it.name)}
- S.rw.st=Date.now();S.rw.sd=day;S.rw.sdMax=Math.max(S.rw.sdMax||0,day);
- log="🎁 Day "+day+" login reward: "+parts.join(" + ");
- toast("🎁 Day "+day+" reward claimed! "+parts.join(" + "));
- chk();save();render()}
-function rwView(){
- const now=Date.now(),st=streakState();
- const dOk=now-S.rw.dt>=864e5,dLeft=Math.max(0,864e5-(now-S.rw.dt));
- const mOk=now-S.rw.mt>=2592e6,mLeft=Math.max(0,2592e6-(now-S.rw.mt));
- const dCash=Math.max(20000,Math.round(S.q.sales*.003));
- const mCash=Math.max(250000,Math.round(S.q.sales*.02));
- const boxes=STREAK.map((r,i)=>{
-  const d=i+1;
-  const claimed=!st.broke&&S.rw.sd>0&&d<=S.rw.sd&&!(st.claimable&&st.next===1);
-  const isNext=st.claimable&&d===st.next;
-  const cash=Math.round(r.cash*(1+S.reb));
-  const extras=(r.crate?Object.entries(r.crate).map(([t,n])=>n+"× "+CRATE[t].ic+" "+CRATE[t].n).join(" + "):"")+(r.item?(r.crate?" + ":"")+R[r.item][0]+"+ item":"");
-  return`<div class="c" style="padding:8px 10px;margin:0;${claimed?"opacity:.5":""}${isNext?"outline:3px solid var(--ac)":""}"><div class="r"><b>Day ${d}</b><span>${claimed?"✔":isNext?"🎁":"·"}</span></div><div class="mu" style="font-size:12px">${fmt(cash)}${extras?"<br>"+extras:""}</div></div>`}).join("");
- return`<div class="c"><div class="r"><b>📅 Daily Reward</b><span class="mu">${dOk?"Ready!":"in "+fmtTime(dLeft)}</span></div><div class="mu">Free money + a Wooden Crate every 24 hours.</div><div class="r" style="margin-top:8px"><b class="ok">${fmt(dCash)} + 📦 Wooden Crate</b><button class="p" onclick="claimDaily()" ${dOk?"":"disabled"}>${dOk?"Claim":"Claimed"}</button></div></div>
- <div class="c"><div class="r"><b>📆 Monthly Reward</b><span class="mu">${mOk?"Ready!":"in "+fmtTime(mLeft)}</span></div><div class="mu">Big free money + a Gold Crate every 30 days.</div><div class="r" style="margin-top:8px"><b class="ok">${fmt(mCash)} + 🎁 Gold Crate</b><button class="p" onclick="claimMonthly()" ${mOk?"":"disabled"}>${mOk?"Claim":"Claimed"}</button></div></div>
- <div class="c"><div class="r"><b>🎁 7-Day Login Streak</b><span class="mu">${st.broke?"Streak reset!":S.rw.sd?"Day "+S.rw.sd+"/7":"New streak"}</span></div><div class="mu">Claim each day for escalating rewards. Miss a day → resets to Day 1. Day 7 pays a Platinum Crate, $1M+ and a Legendary+ item.</div><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:6px;margin-top:8px">${boxes}</div><button class="p" style="width:100%;margin-top:10px" onclick="claimStreak()" ${st.claimable?"":"disabled"}>${st.claimable?"Claim Day "+st.next:"Come back tomorrow"}</button></div>`}
+const STREAK=[{t:"$5K + Wooden",cash:5000,crate:{0:1}},{t:"$15K + Wooden",cash:15000,crate:{0:1}},{t:"$40K + Steel",cash:40000,crate:{1:1}},{t:"Rare+ Item + $60K",cash:60000,item:2},{t:"$120K + Iron",cash:120000,crate:{2:1}},{t:"$300K + Gold",cash:300000,crate:{3:1}},{t:"$1M + Platinum + Legendary+ Item",cash:1e6,crate:{4:1},item:4}];
+function streakState(){const now=Date.now(),gap=now-S.rw.st;const broke=!!S.rw.st&&gap>=2*864e5;const claimable=gap>=864e5;let next=1;if(S.rw.sd>0&&!broke)next=S.rw.sd>=7?1:S.rw.sd+1;return{claimable,broke,next}}
+function rwClaimable(){const now=Date.now();let n=0;if(now-S.rw.dt>=864e5)n++;if(now-S.rw.mt>=2592e6)n++;if(streakState().claimable)n++;return n}
+function makeRewardItem(minR){const t=Math.max(3,S.loc),ri=Math.min(10,minR+Math.floor(Math.random()*3));const pool=ALL.filter(c=>!c.ex&&!c.crateOnly&&c.r===ri),c=pool.length?pk(pool):{name:pk(NOUN),id:null};const muts=rollMuts(2);const mm=mutMultOf(muts);const sz=SZ[pickW(SZ.map(s=>s[2]))];const wt=+(sz[1]*(ri+1)*(0.6+Math.random()*0.4)).toFixed(1);const v=Math.round(R[ri][1]*mm*sz[1]*LOC[t][2]*2);return{id:S.id++,name:c.name,cid:c.id,ex:0,r:ri,muts,mut:muts[0]||null,sz:sz[0],wt,v,lvl:0}}
+function claimDaily(){const now=Date.now();if(now-S.rw.dt<864e5)return;const cash=Math.max(20000,Math.round(S.q.sales*.003));S.money+=cash;S.crates[0]=(S.crates[0]||0)+1;S.rw.dt=now;log="📅 Daily: "+fmt(cash)+" + Wooden Crate";toast("📅 Daily claimed");save();render()}
+function claimMonthly(){const now=Date.now();if(now-S.rw.mt<2592e6)return;const cash=Math.max(250000,Math.round(S.q.sales*.02));S.money+=cash;S.crates[3]=(S.crates[3]||0)+1;S.rw.mt=now;log="📆 Monthly: "+fmt(cash)+" + Gold Crate";toast("📆 Monthly claimed");save();render()}
+function claimStreak(){const st=streakState();if(!st.claimable)return;const day=st.next,rew=STREAK[day-1];const cash=Math.round(rew.cash*(1+S.reb));S.money+=cash;const parts=[fmt(cash)];if(rew.crate)Object.entries(rew.crate).forEach(([t,n])=>{S.crates[t]=(S.crates[t]||0)+n;parts.push(n+"× "+CRATE[t].ic+" "+CRATE[t].n)});if(rew.item){const it=makeRewardItem(rew.item);markMutOf(it);S.inv.push(it);if(it.cid)S.col[it.cid]=1;parts.push(it.name)}S.rw.st=Date.now();S.rw.sd=day;S.rw.sdMax=Math.max(S.rw.sdMax||0,day);log="🎁 Day "+day+": "+parts.join(" + ");toast("🎁 Day "+day+" claimed");chk();save();render()}
+function rwView(){const now=Date.now(),st=streakState();const dOk=now-S.rw.dt>=864e5,dLeft=Math.max(0,864e5-(now-S.rw.dt));const mOk=now-S.rw.mt>=2592e6,mLeft=Math.max(0,2592e6-(now-S.rw.mt));const dCash=Math.max(20000,Math.round(S.q.sales*.003)),mCash=Math.max(250000,Math.round(S.q.sales*.02));const boxes=STREAK.map((r,i)=>{const d=i+1;const claimed=!st.broke&&S.rw.sd>0&&d<=S.rw.sd&&!(st.claimable&&st.next===1);const isNext=st.claimable&&d===st.next;const cash=Math.round(r.cash*(1+S.reb));const extras=(r.crate?Object.entries(r.crate).map(([t,n])=>n+"× "+CRATE[t].ic+" "+CRATE[t].n).join(" + "):"")+(r.item?(r.crate?" + ":"")+R[r.item][0]+"+ item":"");return`<div class="c" style="padding:8px 10px;margin:0;${claimed?"opacity:.5":""}${isNext?"outline:3px solid var(--ac)":""}"><div class="r"><b>Day ${d}</b><span>${claimed?"✔":isNext?"🎁":"·"}</span></div><div class="mu" style="font-size:12px">${fmt(cash)}${extras?"<br>"+extras:""}</div></div>`}).join("");return`<div class="c"><div class="r"><b>📅 Daily Reward</b><span class="mu">${dOk?"Ready!":"in "+fmtTime(dLeft)}</span></div><div class="r" style="margin-top:8px"><b class="ok">${fmt(dCash)} + 📦 Wooden</b><button class="p" onclick="claimDaily()" ${dOk?"":"disabled"}>${dOk?"Claim":"Claimed"}</button></div></div>
+ <div class="c"><div class="r"><b>📆 Monthly Reward</b><span class="mu">${mOk?"Ready!":"in "+fmtTime(mLeft)}</span></div><div class="r" style="margin-top:8px"><b class="ok">${fmt(mCash)} + 🎁 Gold</b><button class="p" onclick="claimMonthly()" ${mOk?"":"disabled"}>${mOk?"Claim":"Claimed"}</button></div></div>
+ <div class="c"><div class="r"><b>🎁 7-Day Login Streak</b><span class="mu">${st.broke?"Streak reset!":S.rw.sd?"Day "+S.rw.sd+"/7":"New streak"}</span></div><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:6px;margin-top:8px">${boxes}</div><button class="p" style="width:100%;margin-top:10px" onclick="claimStreak()" ${st.claimable?"":"disabled"}>${st.claimable?"Claim Day "+st.next:"Come back tomorrow"}</button></div>`}
 
-/* ===== ACHIEVEMENTS (unchanged) ===== */
 const TIERS={E:{name:"Easy",col:"#16a34a"},M:{name:"Moderate",col:"#2563eb"},Md:{name:"Medium",col:"#9333ea"},H:{name:"Hard",col:"#ea580c"},Ex:{name:"Extreme",col:"#dc2626"},I:{name:"Insane",col:"#db2777"},Im:{name:"Impossible",col:"#0891b2"},He:{name:"Hellish",col:"#7f1d1d"},N:{name:"Nightmare",col:"#a21caf"}};
-const ACH=[
- {id:"a1",n:"First Bid",d:"Win your first auction",t:"E",c:()=>S.q.wins>=1,b:{sell:2}},
- {id:"a2",n:"First Sale",d:"Sell your first item",t:"E",c:()=>S.stats.itemsSold>=1,b:{sell:2}},
- {id:"a3",n:"First Crate",d:"Open your first Mystery Crate",t:"E",c:()=>S.stats.cratesOpened>=1,b:{luck:2}},
- {id:"a4",n:"Apprentice Appraiser",d:"Appraise 10 items",t:"E",c:()=>S.stats.appraised>=10,b:{appraise:5}},
- {id:"a5",n:"Collector Novice",d:"Discover 25 unique items",t:"E",c:()=>Object.keys(S.col).length>=25,b:{sell:2}},
- {id:"a6",n:"Pocket Change",d:"Earn $10,000 lifetime",t:"E",c:()=>S.q.sales>=1e4,b:{startCash:500}},
- {id:"a7",n:"First Upgrade",d:"Perform your first upgrade",t:"E",c:()=>S.stats.upgrades>=1,b:{upgrade:2}},
- {id:"a8",n:"Mutated Beginnings",d:"Sell an item with a mutation",t:"E",c:()=>S.q.mut>=1,b:{mut:2}},
- {id:"a9",n:"Level Up",d:"Reach item level 3",t:"E",c:()=>S.q.maxLvl>=3,b:{upgrade:3}},
- {id:"a10",n:"Daily Habit",d:"Claim a daily reward",t:"E",c:()=>S.rw.dt>0,b:{quest:3}},
- {id:"a11",n:"Regular Bidder",d:"Win 25 auctions",t:"M",c:()=>S.q.wins>=25,b:{sell:3}},
- {id:"a12",n:"Merchant",d:"Sell 50 items",t:"M",c:()=>S.stats.itemsSold>=50,b:{sell:3}},
- {id:"a13",n:"Crate Opener",d:"Open 25 crates",t:"M",c:()=>S.stats.cratesOpened>=25,b:{luck:2}},
- {id:"a14",n:"Set Collector",d:"Complete 1 collection set",t:"M",c:()=>S.cr.length>=1,b:{sell:3}},
- {id:"a15",n:"Mutation Hunter",d:"Find 4 mutations",t:"M",c:()=>Object.keys(S.mutFound).length>=4,b:{mut:3}},
- {id:"a16",n:"Level Up II",d:"Reach item level 7",t:"M",c:()=>S.q.maxLvl>=7,b:{upgrade:3}},
- {id:"a17",n:"Market Trader",d:"Earn $100,000 lifetime",t:"M",c:()=>S.q.sales>=1e5,b:{quest:5}},
- {id:"a18",n:"Streaker",d:"Reach a 4-day login streak",t:"M",c:()=>(S.rw.sdMax||0)>=4,b:{streak:5}},
- {id:"a19",n:"Auction Veteran",d:"Win 75 auctions",t:"Md",c:()=>S.q.wins>=75,b:{sell:4}},
- {id:"a20",n:"Wholesaler",d:"Sell 150 items",t:"Md",c:()=>S.stats.itemsSold>=150,b:{sell:4}},
- {id:"a21",n:"Crate Grinder",d:"Open 75 crates",t:"Md",c:()=>S.stats.cratesOpened>=75,b:{luck:3}},
- {id:"a22",n:"Triple Set",d:"Complete 3 collection sets",t:"Md",c:()=>S.cr.length>=3,b:{sell:4}},
- {id:"a23",n:"Mutation Fanatic",d:"Find 7 mutations",t:"Md",c:()=>Object.keys(S.mutFound).length>=7,b:{mut:4}},
- {id:"a24",n:"Epic Upgrade",d:"Reach item level 10",t:"Md",c:()=>S.q.maxLvl>=10,b:{upgrade:5}},
- {id:"a25",n:"Taunt Lord",d:"Taunt 25 times",t:"Md",c:()=>S.stats.taunts>=25,b:{rival:5}},
- {id:"a26",n:"Big Collector",d:"Discover 50 unique items",t:"Md",c:()=>Object.keys(S.col).length>=50,b:{value:3}},
- {id:"a27",n:"Auction Champion",d:"Win 150 auctions",t:"H",c:()=>S.q.wins>=150,b:{sell:5}},
- {id:"a28",n:"Empire Builder",d:"Earn $1M lifetime",t:"H",c:()=>S.q.sales>=1e6,b:{quest:8}},
- {id:"a29",n:"Unstoppable",d:"Reach item level 12",t:"H",c:()=>S.q.maxLvl>=12,b:{upgrade:6}},
- {id:"a30",n:"Crate Master",d:"Open 200 crates",t:"H",c:()=>S.stats.cratesOpened>=200,b:{luck:3,crate:5}},
- {id:"a31",n:"Mystic",d:"Find 10 mutations",t:"H",c:()=>Object.keys(S.mutFound).length>=10,b:{mut:5}},
- {id:"a32",n:"Halfway",d:"Complete 9 collection sets",t:"H",c:()=>S.cr.length>=9,b:{sell:6}},
- {id:"a33",n:"Hot Streak",d:"Reach a 7-day login streak",t:"H",c:()=>(S.rw.sdMax||0)>=7,b:{streak:15}},
- {id:"a34",n:"Tycoon",d:"Earn $5M lifetime",t:"Ex",c:()=>S.q.sales>=5e6,b:{quest:10}},
- {id:"a35",n:"Legendary Appraiser",d:"Appraise 100 items",t:"Ex",c:()=>S.stats.appraised>=100,b:{appraise:10}},
- {id:"a36",n:"Mutation Lord",d:"Find all 12 mutations",t:"Ex",c:()=>Object.keys(S.mutFound).length>=12,b:{mut:8}},
- {id:"a37",n:"Collector Elite",d:"Discover 150 unique items",t:"Ex",c:()=>Object.keys(S.col).length>=150,b:{sell:8}},
- {id:"a38",n:"Maxed Out",d:"Reach item level 15",t:"Ex",c:()=>S.q.maxLvl>=15,b:{upgrade:8}},
- {id:"a39",n:"Artifact Hunter",d:"Find 1 artifact",t:"Ex",c:()=>S.art.length>=1,b:{value:5}},
- {id:"a40",n:"Empire",d:"Win 300 auctions",t:"I",c:()=>S.q.wins>=300,b:{sell:7}},
- {id:"a41",n:"Sales King",d:"Sell 500 items",t:"I",c:()=>S.stats.itemsSold>=500,b:{sell:8}},
- {id:"a42",n:"Crate Overlord",d:"Open 500 crates",t:"I",c:()=>S.stats.cratesOpened>=500,b:{luck:6}},
- {id:"a43",n:"Collector Supreme",d:"Complete 15 collection sets",t:"I",c:()=>S.cr.length>=15,b:{sell:10}},
- {id:"a44",n:"Double Rebirth",d:"Rebirth twice",t:"I",c:()=>S.reb>=2,b:{startCash:10000}},
- {id:"a45",n:"Billionaire",d:"Earn $50M lifetime",t:"Im",c:()=>S.q.sales>=5e7,b:{quest:15}},
- {id:"a46",n:"Master of All",d:"Complete all 18 collection sets",t:"Im",c:()=>S.cr.length>=18,b:{sell:15}},
- {id:"a47",n:"Two Artifacts",d:"Find 2 artifacts",t:"Im",c:()=>S.art.length>=2,b:{value:10}},
- {id:"a48",n:"VIP",d:"Unlock the Obsidian VIP Sanctum",t:"Im",c:()=>S.vip,b:{sell:10}},
- {id:"a49",n:"Trillion",d:"Earn $500M lifetime",t:"He",c:()=>S.q.sales>=5e8,b:{quest:25}},
- {id:"a50",n:"Triple Rebirth",d:"Rebirth 3 times",t:"He",c:()=>S.reb>=3,b:{startCash:50000}},
- {id:"a51",n:"All Artifacts",d:"Find all 3 artifacts",t:"He",c:()=>S.art.length>=3,b:{value:20}},
- {id:"a52",n:"Completionist",d:"Complete every other achievement",t:"N",c:()=>S.ach.length>=ACH.length-1,b:{sell:10,value:10}},
- {id:"a53",n:"Ultimate Legend",d:"Reach 10 rebirths",t:"N",c:()=>S.reb>=10,b:{sell:50}},
-];
-function achBuff(){const b={sell:0,luck:0,mut:0,value:0,quest:0,crate:0,appraise:0,upgrade:0,startCash:0,rival:0,streak:0};
- (S.ach||[]).forEach(id=>{const a=ACH.find(x=>x.id===id);if(!a)return;Object.entries(a.b||{}).forEach(([k,v])=>b[k]=(b[k]||0)+v)});
- return b}
+const ACH=[{id:"a1",n:"First Bid",d:"Win your first auction",t:"E",c:()=>S.q.wins>=1,b:{sell:2}},{id:"a2",n:"First Sale",d:"Sell your first item",t:"E",c:()=>S.stats.itemsSold>=1,b:{sell:2}},{id:"a3",n:"First Crate",d:"Open your first Mystery Crate",t:"E",c:()=>S.stats.cratesOpened>=1,b:{luck:2}},{id:"a4",n:"Apprentice Appraiser",d:"Appraise 10 items",t:"E",c:()=>S.stats.appraised>=10,b:{appraise:5}},{id:"a5",n:"Collector Novice",d:"Discover 25 unique items",t:"E",c:()=>Object.keys(S.col).length>=25,b:{sell:2}},{id:"a6",n:"Pocket Change",d:"Earn $10,000 lifetime",t:"E",c:()=>S.q.sales>=1e4,b:{startCash:500}},{id:"a7",n:"First Upgrade",d:"Perform your first upgrade",t:"E",c:()=>S.stats.upgrades>=1,b:{upgrade:2}},{id:"a8",n:"Mutated Beginnings",d:"Sell an item with a mutation",t:"E",c:()=>S.q.mut>=1,b:{mut:2}},{id:"a9",n:"Level Up",d:"Reach item level 3",t:"E",c:()=>S.q.maxLvl>=3,b:{upgrade:3}},{id:"a10",n:"Daily Habit",d:"Claim a daily reward",t:"E",c:()=>S.rw.dt>0,b:{quest:3}},{id:"a11",n:"Regular Bidder",d:"Win 25 auctions",t:"M",c:()=>S.q.wins>=25,b:{sell:3}},{id:"a12",n:"Merchant",d:"Sell 50 items",t:"M",c:()=>S.stats.itemsSold>=50,b:{sell:3}},{id:"a13",n:"Crate Opener",d:"Open 25 crates",t:"M",c:()=>S.stats.cratesOpened>=25,b:{luck:2}},{id:"a14",n:"Set Collector",d:"Complete 1 collection set",t:"M",c:()=>S.cr.length>=1,b:{sell:3}},{id:"a15",n:"Mutation Hunter",d:"Find 4 mutations",t:"M",c:()=>Object.keys(S.mutFound).length>=4,b:{mut:3}},{id:"a16",n:"Level Up II",d:"Reach item level 7",t:"M",c:()=>S.q.maxLvl>=7,b:{upgrade:3}},{id:"a17",n:"Market Trader",d:"Earn $100,000 lifetime",t:"M",c:()=>S.q.sales>=1e5,b:{quest:5}},{id:"a18",n:"Streaker",d:"Reach a 4-day login streak",t:"M",c:()=>(S.rw.sdMax||0)>=4,b:{streak:5}},{id:"a19",n:"Auction Veteran",d:"Win 75 auctions",t:"Md",c:()=>S.q.wins>=75,b:{sell:4}},{id:"a20",n:"Wholesaler",d:"Sell 150 items",t:"Md",c:()=>S.stats.itemsSold>=150,b:{sell:4}},{id:"a21",n:"Crate Grinder",d:"Open 75 crates",t:"Md",c:()=>S.stats.cratesOpened>=75,b:{luck:3}},{id:"a22",n:"Triple Set",d:"Complete 3 collection sets",t:"Md",c:()=>S.cr.length>=3,b:{sell:4}},{id:"a23",n:"Mutation Fanatic",d:"Find 7 mutations",t:"Md",c:()=>Object.keys(S.mutFound).length>=7,b:{mut:4}},{id:"a24",n:"Epic Upgrade",d:"Reach item level 10",t:"Md",c:()=>S.q.maxLvl>=10,b:{upgrade:5}},{id:"a25",n:"Taunt Lord",d:"Taunt 25 times",t:"Md",c:()=>S.stats.taunts>=25,b:{rival:5}},{id:"a26",n:"Big Collector",d:"Discover 50 unique items",t:"Md",c:()=>Object.keys(S.col).length>=50,b:{value:3}},{id:"a27",n:"Auction Champion",d:"Win 150 auctions",t:"H",c:()=>S.q.wins>=150,b:{sell:5}},{id:"a28",n:"Empire Builder",d:"Earn $1M lifetime",t:"H",c:()=>S.q.sales>=1e6,b:{quest:8}},{id:"a29",n:"Unstoppable",d:"Reach item level 12",t:"H",c:()=>S.q.maxLvl>=12,b:{upgrade:6}},{id:"a30",n:"Crate Master",d:"Open 200 crates",t:"H",c:()=>S.stats.cratesOpened>=200,b:{luck:3,crate:5}},{id:"a31",n:"Mystic",d:"Find 10 mutations",t:"H",c:()=>Object.keys(S.mutFound).length>=10,b:{mut:5}},{id:"a32",n:"Halfway",d:"Complete 9 collection sets",t:"H",c:()=>S.cr.length>=9,b:{sell:6}},{id:"a33",n:"Hot Streak",d:"Reach a 7-day login streak",t:"H",c:()=>(S.rw.sdMax||0)>=7,b:{streak:15}},{id:"a34",n:"Tycoon",d:"Earn $5M lifetime",t:"Ex",c:()=>S.q.sales>=5e6,b:{quest:10}},{id:"a35",n:"Legendary Appraiser",d:"Appraise 100 items",t:"Ex",c:()=>S.stats.appraised>=100,b:{appraise:10}},{id:"a36",n:"Mutation Lord",d:"Find all 12 mutations",t:"Ex",c:()=>Object.keys(S.mutFound).length>=12,b:{mut:8}},{id:"a37",n:"Collector Elite",d:"Discover 150 unique items",t:"Ex",c:()=>Object.keys(S.col).length>=150,b:{sell:8}},{id:"a38",n:"Maxed Out",d:"Reach item level 15",t:"Ex",c:()=>S.q.maxLvl>=15,b:{upgrade:8}},{id:"a39",n:"Artifact Hunter",d:"Find 1 artifact",t:"Ex",c:()=>S.art.length>=1,b:{value:5}},{id:"a40",n:"Empire",d:"Win 300 auctions",t:"I",c:()=>S.q.wins>=300,b:{sell:7}},{id:"a41",n:"Sales King",d:"Sell 500 items",t:"I",c:()=>S.stats.itemsSold>=500,b:{sell:8}},{id:"a42",n:"Crate Overlord",d:"Open 500 crates",t:"I",c:()=>S.stats.cratesOpened>=500,b:{luck:6}},{id:"a43",n:"Collector Supreme",d:"Complete 15 collection sets",t:"I",c:()=>S.cr.length>=15,b:{sell:10}},{id:"a44",n:"Double Rebirth",d:"Rebirth twice",t:"I",c:()=>S.reb>=2,b:{startCash:10000}},{id:"a45",n:"Billionaire",d:"Earn $50M lifetime",t:"Im",c:()=>S.q.sales>=5e7,b:{quest:15}},{id:"a46",n:"Master of All",d:"Complete all 18 collection sets",t:"Im",c:()=>S.cr.length>=18,b:{sell:15}},{id:"a47",n:"Two Artifacts",d:"Find 2 artifacts",t:"Im",c:()=>S.art.length>=2,b:{value:10}},{id:"a48",n:"VIP",d:"Unlock the Obsidian VIP Sanctum",t:"Im",c:()=>S.vip,b:{sell:10}},{id:"a49",n:"Trillion",d:"Earn $500M lifetime",t:"He",c:()=>S.q.sales>=5e8,b:{quest:25}},{id:"a50",n:"Triple Rebirth",d:"Rebirth 3 times",t:"He",c:()=>S.reb>=3,b:{startCash:50000}},{id:"a51",n:"All Artifacts",d:"Find all 3 artifacts",t:"He",c:()=>S.art.length>=3,b:{value:20}},{id:"a52",n:"Completionist",d:"Complete every other achievement",t:"N",c:()=>S.ach.length>=ACH.length-1,b:{sell:10,value:10}},{id:"a53",n:"Ultimate Legend",d:"Reach 10 rebirths",t:"N",c:()=>S.reb>=10,b:{sell:50}}];
+function achBuff(){const b={sell:0,luck:0,mut:0,value:0,quest:0,crate:0,appraise:0,upgrade:0,startCash:0,rival:0,streak:0};(S.ach||[]).forEach(id=>{const a=ACH.find(x=>x.id===id);if(!a)return;Object.entries(a.b||{}).forEach(([k,v])=>b[k]=(b[k]||0)+v)});return b}
 let achCache=null;
 function AB(){if(!achCache)achCache=achBuff();return achCache}
 function invalidateAch(){achCache=null}
-function buffText(b){const parts=[];
- if(b.sell)parts.push("+"+b.sell+"% sell");if(b.luck)parts.push("+"+b.luck+" luck");if(b.mut)parts.push("+"+b.mut+"% mutation");
- if(b.value)parts.push("+"+b.value+"% value");if(b.quest)parts.push("+"+b.quest+"% quest");if(b.crate)parts.push("-"+b.crate+"% crate cost");
- if(b.appraise)parts.push("-"+b.appraise+"% appraise");if(b.upgrade)parts.push("-"+b.upgrade+"% upgrade");
- if(b.startCash)parts.push("+$"+b.startCash.toLocaleString()+" start");if(b.rival)parts.push("-"+b.rival+"% rival aggr.");
- if(b.streak)parts.push("+"+b.streak+"% streak");return parts.join(" · ")}
-function checkAch(){if(!S.ach)S.ach=[];
- const newOnes=[];
- ACH.forEach(a=>{if(!S.ach.includes(a.id)&&a.c()){S.ach.push(a.id);newOnes.push(a)}});
- if(newOnes.length){invalidateAch();
-  const names=newOnes.map(a=>a.n).slice(0,3).join(", ");
-  const more=newOnes.length>3?" +"+(newOnes.length-3)+" more":"";
-  toast("🏆 Achievement"+(newOnes.length>1?"s":"")+": "+names+more);save()}}
-function achView(){
- const earned=S.ach||[],done=earned.length,b=AB(),order=["E","M","Md","H","Ex","I","Im","He","N"],byTier={};
- ACH.forEach(a=>{(byTier[a.t]=byTier[a.t]||[]).push(a)});
- let html=`<div class="c"><div class="r"><b>🏆 Achievements</b><span>${done} / ${ACH.length}</span></div><div class="bar"><i style="width:${done/ACH.length*100}%"></i></div><div class="mu" style="margin-top:8px">Each grants a permanent buff. Buffs stack account-wide and persist through rebirth.</div><div class="mu" style="margin-top:6px"><b>Active:</b> ${buffText(b)||"none yet"}</div></div>`;
- order.forEach(t=>{
-  const T=TIERS[t],achs=byTier[t]||[],got=achs.filter(a=>earned.includes(a.id)).length,full=got===achs.length,open=full?"open":(got>0?"":"");
-  html+=`<details class="c" style="border-left:6px solid ${T.col}" ${open?"open":""}>
-   <summary style="font-weight:700;color:${T.col};font-size:16px">${T.name} <span class="mu" style="font-weight:400;color:var(--mu)">${got} / ${achs.length}</span></summary><div style="margin-top:8px">`;
-  achs.forEach(a=>{const has=earned.includes(a.id),bt=buffText(a.b)||"—";
-   html+=`<div style="padding:8px 0;border-top:1px solid var(--bd);display:flex;justify-content:space-between;gap:10px;${has?"":"opacity:.55"}"><div style="flex:1;min-width:0"><b>${has?"✔ ":""}${a.n}</b><div class="mu" style="font-size:12px">${a.d}</div></div><div class="mu" style="font-size:11px;text-align:right;flex:0 0 auto;max-width:42%">${bt}</div></div>`});
-  html+=`</div></details>`;
- });
- return html;
-}
+function buffText(b){const parts=[];if(b.sell)parts.push("+"+b.sell+"% sell");if(b.luck)parts.push("+"+b.luck+" luck");if(b.mut)parts.push("+"+b.mut+"% mutation");if(b.value)parts.push("+"+b.value+"% value");if(b.quest)parts.push("+"+b.quest+"% quest");if(b.crate)parts.push("-"+b.crate+"% crate");if(b.appraise)parts.push("-"+b.appraise+"% appraise");if(b.upgrade)parts.push("-"+b.upgrade+"% upgrade");if(b.startCash)parts.push("+$"+b.startCash.toLocaleString());if(b.rival)parts.push("-"+b.rival+"% rival");if(b.streak)parts.push("+"+b.streak+"% streak");return parts.join(" · ")}
+function checkAch(){if(!S.ach)S.ach=[];const newOnes=[];ACH.forEach(a=>{if(!S.ach.includes(a.id)&&a.c()){S.ach.push(a.id);newOnes.push(a)}});if(newOnes.length){invalidateAch();const names=newOnes.map(a=>a.n).slice(0,3).join(", ");const more=newOnes.length>3?" +"+(newOnes.length-3)+" more":"";toast("🏆 "+(newOnes.length>1?newOnes.length+" achievements":"Achievement")+": "+names+more);save()}}
+function achView(){const earned=S.ach||[],done=earned.length,b=AB(),order=["E","M","Md","H","Ex","I","Im","He","N"],byTier={};ACH.forEach(a=>{(byTier[a.t]=byTier[a.t]||[]).push(a)});let html=`<div class="c"><div class="r"><b>🏆 Achievements</b><span>${done} / ${ACH.length}</span></div><div class="bar"><i style="width:${done/ACH.length*100}%"></i></div><div class="mu" style="margin-top:8px"><b>Active:</b> ${buffText(b)||"none yet"}</div></div>`;order.forEach(t=>{const T=TIERS[t],achs=byTier[t]||[],got=achs.filter(a=>earned.includes(a.id)).length,full=got===achs.length,open=full?"open":(got>0?"":"");html+=`<details class="c" style="border-left:6px solid ${T.col}" ${open?"open":""}><summary style="font-weight:700;color:${T.col};font-size:16px">${T.name} <span class="mu" style="font-weight:400;color:var(--mu)">${got} / ${achs.length}</span></summary><div style="margin-top:8px">`;achs.forEach(a=>{const has=earned.includes(a.id),bt=buffText(a.b)||"—";html+=`<div style="padding:8px 0;border-top:1px solid var(--bd);display:flex;justify-content:space-between;gap:10px;${has?"":"opacity:.55"}"><div style="flex:1;min-width:0"><b>${has?"✔ ":""}${a.n}</b><div class="mu" style="font-size:12px">${a.d}</div></div><div class="mu" style="font-size:11px;text-align:right;flex:0 0 auto;max-width:42%">${bt}</div></div>`});html+=`</div></details>`});return html}
 
-/* ===== STATE ===== */
-const def=()=>({rv:mkRv(),ex:[],col:{},cr:[],art:[],you:{w:0,g:0},money:100,run:0,loc:0,unl:[0],up:[0,0,0,0],inv:[],reb:0,id:1,vip:false,q:{sales:0,maxLvl:0,mut:0,wins:0,epic:0,myth:0,duel:0},crates:[0,0,0,0,0,0,0,0,0],mutFound:{},stats:{cratesOpened:0,itemsSold:0,upgrades:0,appraised:0,taunts:0},ach:[],dq:blankQ(),wq:blankQ(),mq:blankQ(),dt:Date.now(),wt:Date.now(),mt:Date.now(),dc:0,wc:0,mc:0,rw:{dt:0,mt:0,st:0,sd:0,sdMax:0}});
+/* ============ CODES ============ */
+const CODES={
+ RAFRELEASE:{amount:10e12,label:"$10 Trillion",desc:"Release celebration bonus"},
+ IWANTSOMESTUFF:{crates:{12:3},label:"3× ♾️ Infinite Crate",desc:"Super stuff for you!"}
+};
+
+/* ============ STATE ============ */
+const def=()=>({rv:mkRv(),ex:[],col:{},cr:[],art:[],you:{w:0,g:0},money:100,run:0,loc:0,unl:[0],up:[0,0,0,0],inv:[],reb:0,id:1,vip:false,q:{sales:0,maxLvl:0,mut:0,wins:0,epic:0,myth:0,duel:0},crates:Array(13).fill(0),mutFound:{},stats:{cratesOpened:0,itemsSold:0,upgrades:0,appraised:0,taunts:0},ach:[],codes:[],consumables:{},pendingLuck:0,pendingMutation:0,bmDate:0,bmStock:[],dq:blankQ(),wq:blankQ(),mq:blankQ(),dt:Date.now(),wt:Date.now(),mt:Date.now(),dc:0,wc:0,mc:0,rw:{dt:0,mt:0,st:0,sd:0,sdMax:0}});
 let S=def();try{const x=JSON.parse(localStorage.getItem("bidwars1")||"null");if(x&&x.q)S=x}catch(e){}
 const save=()=>{try{localStorage.setItem("bidwars1",JSON.stringify(S))}catch(e){}};
-const fmt=n=>{n=Math.round(n);for(const[a,b]of[[1e12,"T"],[1e9,"B"],[1e6,"M"],[1e3,"K"]])if(n>=a)return"$"+ +(n/a).toFixed(2)+b;return"$"+n};
-const um=i=>1+.35*S.up[i], lm=l=>1+.35*l, rm=()=>1+.5*S.reb+S.cr.reduce((a,i)=>a+.1+.02*i,0)+(S.cr.length>=CAT.length?1:0);
+const fmt=n=>{n=Math.round(n);for(const[a,b]of[[1e12,"T"],[1e9,"B"],[1e6,"M"],[1e3,"K"]])if(n>=a)return"$"+(n/a).toFixed(2)+b;return"$"+n};
+const um=i=>1+.35*S.up[i],lm=l=>1+.35*l,rm=()=>1+.5*S.reb+S.cr.reduce((a,i)=>a+.1+.02*i,0)+(S.cr.length>=CAT.length?1:0);
 const price=it=>Math.round(it.v*lm(it.lvl)*um(3)*rm()*am(0)*(1+AB().sell/100)*wm(it));
-let tab="auction",A=null,log="";
+const upCap=()=>10+(S.reb||0)*10;
+let tab="auction",A=null,log="",screen="menu";
 function pickW(ws){let t=ws.reduce((a,b)=>a+b,0),r=Math.random()*t;for(let i=0;i<ws.length;i++){if((r-=ws[i])<0)return i}return ws.length-1}
-function markMutOf(it){if(it&&it.mut){S.mutFound=S.mutFound||{};S.mutFound[it.mut]=1}}
+function markMutOf(it){if(!it)return;const muts=mutsOf(it);if(muts.length){S.mutFound=S.mutFound||{};muts.forEach(m=>{S.mutFound[m]=1})}}
 function gen(){
- const b=AB(),t=S.loc,ex=t>11&&Math.random()<.4,ri0=pickW([50,28,13,6,2.2,.7,.2,.05].map((w,i)=>i?w*Math.pow(1+.18*t,i)*(um(1)+b.luck*.03):w));
+ const b=AB(),t=S.loc,ex=t>11&&Math.random()<.4;
+ let weights=[50,28,13,6,2.2,.7,.2,.05].map((w,i)=>i?w*Math.pow(1+.18*t,i)*(um(1)+b.luck*.03):w);
+ if(_rollLuck>0)weights=applyLuck(weights,_rollLuck);
+ const ri0=pickW(weights);
  const nx=CAT[t].filter(x=>!x.ex),mx=Math.max(...nx.map(x=>x.r)),c=ex?pk(CAT[t].filter(x=>x.ex)):pk(nx.filter(x=>x.r==Math.min(ri0,mx))),ri=c.r;
- const mut=Math.random()<Math.min(.8,.25*um(2)*(1+b.mut/100))?MUT[Math.floor(Math.random()*MUT.length)]:null;
+ const muts=rollMuts(um(2)*(1+b.mut/100));
+ if(S.pendingMutation&&S.pendingMutation>0){muts.push(pickMutWeighted());S.pendingMutation--;}
+ const mm=mutMultOf(muts);
  const sz=SZ[pickW(SZ.map(s=>s[2]))],wt=+(sz[1]*(ri+1)*(.8+Math.random()*.4)).toFixed(1);
- const v=Math.round(am(2)*(ex?3:1)*R[ri][1]*(mut?mut[1]:1)*sz[1]*LOC[t][2]*(.85+Math.random()*.3)*(1+b.value/100));
- return{id:S.id++,name:c.name,cid:c.id,ex,r:ri,mut:mut?mut[0]:null,sz:sz[0],wt,v,lvl:0};
+ const v=Math.round(am(2)*(ex?3:1)*R[ri][1]*mm*sz[1]*LOC[t][2]*(.85+Math.random()*.3)*(1+b.value/100));
+ return{id:S.id++,name:c.name,cid:c.id,ex,r:ri,muts,mut:muts[0]||null,sz:sz[0],wt,v,lvl:0};
 }
 const sp=()=>.6/um(0);
-function tag(it){const hid=it.myst&&!it.rev;
- return`<span class="tag" style="color:${R[it.r][2]}">${R[it.r][0]}</span>`+(it.mut?` <span class="tag">✦ ${it.mut}</span>`:"")+` <span class="tag">${it.sz}</span>`+(it.ex?` <span class="tag" style="color:#f59e0b">★ Exclusive</span>`:"")+(it.crateOnly?` <span class="tag" style="color:#fbbf24">✦ Crate</span>`:"")+(hid?` <span class="tag">❓ Mystery</span>`:"")}
-function appraise(){const c=Math.max(10,Math.round(A.T*.05*(1-AB().appraise/100)));if(S.money<c||A.ap)return;S.money-=c;A.ap=true;A.its.forEach(x=>{if(x.r>=3)S.q.epic++});S.stats.appraised++;log=`Appraised for ${fmt(c)}.`;chk();render()}
-function sell(id,pp){const k=S.inv.findIndex(i=>i.id==id),it=S.inv[k],p=pp||price(it);S.money+=p;S.run+=p;S.q.sales+=p;if(it.mut)S.q.mut++;if(it.r>=5)S.q.myth++;S.inv.splice(k,1);S.stats.itemsSold++;bump("sold",1);bump("earn",p);conf();log=`Sold ${it.name} for ${fmt(p)}.`;chk();render()}
-function sellAll(){let n=0,tot=0;[...S.inv].forEach(it=>{if(it.myst&&!it.rev)return;const p=Math.round(price(it)*.8);S.money+=p;S.run+=p;S.q.sales+=p;if(it.mut)S.q.mut++;if(it.r>=5)S.q.myth++;n++;tot+=p});if(n){S.stats.itemsSold+=n;bump("sold",n);bump("earn",tot)}log=`Sold everything.`;S.inv=S.inv.filter(it=>it.myst&&!it.rev);chk();render()}
+function tag(it){const muts=mutsOf(it);const hid=it.myst&&!it.rev;return`<span class="tag" style="color:${R[it.r][2]}">${R[it.r][0]}</span>`+muts.map(m=>` <span class="tag">✦ ${m}</span>`).join('')+` <span class="tag">${it.sz}</span>`+(it.ex?` <span class="tag" style="color:#f59e0b">★ Exclusive</span>`:"")+(it.crateOnly?` <span class="tag" style="color:#fbbf24">✦ Crate</span>`:"")+(hid?` <span class="tag">❓ Mystery</span>`:"")}
+function appraiseCost(){return Math.max(10,Math.round(S.money*0.0666*(1-AB().appraise/100)))}
+function appraise(){const c=appraiseCost();if(S.money<c||A.ap)return;S.money-=c;A.ap=true;A.its.forEach(x=>{if(x.r>=3)S.q.epic++});S.stats.appraised++;log=`Appraised for ${fmt(c)} — value revealed!`;chk();render()}
+function sell(id,pp){const k=S.inv.findIndex(i=>i.id==id),it=S.inv[k],p=pp||price(it);S.money+=p;S.run+=p;S.q.sales+=p;if(mutsOf(it).length)S.q.mut++;if(it.r>=5)S.q.myth++;S.inv.splice(k,1);S.stats.itemsSold++;bump("sold",1);bump("earn",p);conf();log=`Sold ${it.name} for ${fmt(p)}.`;chk();render()}
+function sellAll(){let n=0,tot=0;[...S.inv].forEach(it=>{if(it.myst&&!it.rev)return;const p=Math.round(price(it)*.8);S.money+=p;S.run+=p;S.q.sales+=p;if(mutsOf(it).length)S.q.mut++;if(it.r>=5)S.q.myth++;n++;tot+=p});if(n){S.stats.itemsSold+=n;bump("sold",n);bump("earn",tot)}log=`Sold everything.`;S.inv=S.inv.filter(it=>it.myst&&!it.rev);chk();render()}
 function upItem(id){const it=S.inv.find(i=>i.id==id),c=Math.round(it.v*.2*Math.pow(1.3,it.lvl)*(1-AB().upgrade/100));if(it.lvl>=15||S.money<c)return;S.money-=c;it.lvl++;S.stats.upgrades++;S.q.maxLvl=Math.max(S.q.maxLvl,it.lvl);bump("upg",1);chk();render()}
-function upBiz(i){const c=Math.round(UP[i][2]*Math.pow(1.9,S.up[i])*(1-AB().upgrade/100));if(S.up[i]>=10||S.money<c)return;S.money-=c;S.up[i]++;S.stats.upgrades++;render()}
+function upBiz(i){const cap=upCap();const c=Math.round(UP[i][2]*Math.pow(1.9,S.up[i])*(1-AB().upgrade/100));if(S.up[i]>=cap||S.money<c)return;S.money-=c;S.up[i]++;S.stats.upgrades++;render()}
 function buyLoc(i){if(S.money<LOC[i][1])return;S.money-=LOC[i][1];S.unl.push(i);S.loc=i;newA();render()}
 function go(i){S.loc=i;newA();tab="auction";render()}
-function chk(){CAT.forEach((a,i)=>{if(!S.cr.includes(i)&&a.every(c=>S.col[c.id])){S.cr.push(i);S.money+=rwd(i).c;bump("setc",1);log="📖 Set complete: "+LOC[i][0]+"! +"+Math.round(rwd(i).b*100)+"% sell bonus & "+fmt(rwd(i).c)}});EXQ.forEach((e,i)=>{if(!S.ex.includes(i)&&qv(e[2])>=e[3]){S.ex.push(i);S.unl.push(12+i);log="🌟 Unlocked "+e[0]+"!"}});if(!S.vip&&QT.every(q=>S.q[q[1]]>=q[2])){S.vip=true;S.unl.push(11)}}
+function chk(){CAT.forEach((a,i)=>{if(!S.cr.includes(i)&&a.every(c=>S.col[c.id])){S.cr.push(i);S.money+=rwd(i).c;bump("setc",1);log="📖 Set complete: "+LOC[i][0]+"! +"+Math.round(rwd(i).b*100)+"% & "+fmt(rwd(i).c)}});EXQ.forEach((e,i)=>{if(!S.ex.includes(i)&&qv(e[2])>=e[3]){S.ex.push(i);S.unl.push(12+i);log="🌟 Unlocked "+e[0]+"!"}});if(!S.vip&&QT.every(q=>S.q[q[1]]>=q[2])){S.vip=true;S.unl.push(11)}}
 const rbCost=()=>2e4*Math.pow(3,S.reb);
 function rebirth(){
  if(S.run<rbCost())return;
- if(!confirm("Rebirth? Resets cash, items, upgrades & locations for +50% permanent sell bonus."))return;
- const keep={q:S.q,vip:S.vip,reb:S.reb+1,id:S.id,ex:S.ex,col:S.col,cr:S.cr,art:S.art,you:S.you,crates:S.crates,mutFound:S.mutFound,stats:S.stats,ach:S.ach,dq:S.dq,wq:S.wq,mq:S.mq,dt:S.dt,wt:S.wt,mt:S.mt,dc:S.dc,wc:S.wc,mc:S.mc,rw:S.rw};
+ if(!confirm("Rebirth? Resets cash, items, upgrades & locations for +50% permanent sell bonus. Upgrade cap will increase to "+(10+(S.reb+1)*10)+"."))return;
+ const keep={q:S.q,vip:S.vip,reb:S.reb+1,id:S.id,ex:S.ex,col:S.col,cr:S.cr,art:S.art,you:S.you,crates:S.crates,mutFound:S.mutFound,stats:S.stats,ach:S.ach,codes:S.codes,consumables:S.consumables,pendingLuck:S.pendingLuck,pendingMutation:S.pendingMutation,bmDate:S.bmDate,bmStock:S.bmStock,dq:S.dq,wq:S.wq,mq:S.mq,dt:S.dt,wt:S.wt,mt:S.mt,dc:S.dc,wc:S.wc,mc:S.mc,rw:S.rw};
  S=def();Object.assign(S,keep);invalidateAch();
  S.money=100+(AB().startCash||0);
  S.unl.push(...S.ex.map(e=>12+e));if(S.vip)S.unl.push(11);
  chk();newA();render();
 }
 function setTab(t){tab=t;render()}
-if(!S.rv)S.rv=mkRv();S.ex=S.ex||[];S.q.myth=S.q.myth||0;S.q.duel=S.q.duel||0;S.art=S.art||[];S.you=S.you||{w:0,g:0};S.col=S.col||{};S.cr=S.cr||[];
-/* migrate old 5-crate save → 9 slots */
-S.crates=S.crates||[];
-while(S.crates.length<CRATE.length)S.crates.push(0);
-S.mutFound=S.mutFound||{};S.stats=S.stats||{cratesOpened:0,itemsSold:0,upgrades:0,appraised:0,taunts:0};S.ach=S.ach||[];
+if(!S.rv)S.rv=mkRv();
+S.ex=S.ex||[];S.q.myth=S.q.myth||0;S.q.duel=S.q.duel||0;S.art=S.art||[];S.you=S.you||{w:0,g:0};S.col=S.col||{};S.cr=S.cr||[];
+S.crates=S.crates||[];while(S.crates.length<13)S.crates.push(0);
+S.mutFound=S.mutFound||{};S.stats=S.stats||{cratesOpened:0,itemsSold:0,upgrades:0,appraised:0,taunts:0};S.ach=S.ach||[];S.codes=S.codes||[];
+S.consumables=S.consumables||{};S.pendingLuck=S.pendingLuck||0;S.pendingMutation=S.pendingMutation||0;
+S.bmDate=S.bmDate||0;S.bmStock=S.bmStock||[];
 S.rw=S.rw||{dt:0,mt:0,st:0,sd:0,sdMax:0};S.rw.sdMax=S.rw.sdMax||0;
 (S.inv||[]).forEach(markMutOf);
 checkResets();
 function say(r,t){A.chat.push([r.n,t]);if(A.chat.length>30)A.chat.shift()}
 function newA(){
- const b=AB();const its=genCrate(),it=its[0],T=its.reduce((a,x)=>a+x.v,0);
+ const b=AB();
+ const its=genCrate(),it=its[0],T=its.reduce((a,x)=>a+x.v,0);
  A={it,its,T,bid:Math.max(5,Math.round(T*.12)),inc:Math.max(5,Math.round(T*.08)),lead:"none",rv:S.rv.map(r=>T*r.sk*(.7+Math.random()*.5)*am(1)*(1-b.rival/100)),off:Math.random()*2-1,ap:false,ctr:0,chat:[]};
- const r=pk(S.rv);say(r,pk(r.b));if(Math.random()<ART_P)dropArt();
+ const r=pk(S.rv);say(r,pk(r.b));
+ if(Math.random()<ART_P)dropArt();
 }
-function endA(w){S.you.g++;S.rv.forEach(r=>r.g++);if(w>=0)S.rv[w].w++;const old=A.chat;newA();A.chat=old.concat(A.chat);const k=kingName();if(k!==LK){if(LK)A.chat.push(["Announcer","👑 "+k+" takes the crown!"]);LK=k}}
-function bid(){const nb=A.bid+A.inc;if(S.money<nb){log="Not enough cash for that bid.";return render()}
- A.bid=nb;A.lead="you";
- for(const i of [0,1,2,3].sort(()=>Math.random()-.5)){const r=S.rv[i];if(A.rv[i]>=A.bid+A.inc&&Math.random()<r.ag){A.bid+=A.inc;A.lead=i;A.ctr++;say(r,pk(r.b)+" ("+fmt(A.bid)+")");log="";return render()}}
- S.rv.forEach((r,i)=>{if(A.rv[i]<A.bid+A.inc&&Math.random()<.4)say(r,pk(r.o))});
- const nm=A.its.map(x=>x.myst?"❓ "+x.name+" (×"+x.mv.toFixed(1)+")":x.name).join(", "),p=A.bid;S.money-=p;A.its.forEach(x=>{if(A.ap)x.rev=1;markMutOf(x);S.inv.push(x);S.col[x.cid]=1});S.q.wins++;S.you.w++;bump("wins",1);if(A.ctr>=5)S.q.duel++;conf();endA(-1);log=`🏆 You won ${nm} for ${fmt(p)}!`;chk();render()}
-function pass(){let w=typeof A.lead=="number"?A.lead:-1;if(w<0){const m=Math.max(...A.rv),i=A.rv.indexOf(m);if(m>=A.bid)w=i}
- if(w>=0)say(S.rv[w],pk(S.rv[w].wl));log=w>=0?S.rv[w].n+" took it.":"Nobody took it.";endA(w);newRivals();render()}
-function taunt(){const i=Math.floor(Math.random()*4),r=S.rv[i];S.stats.taunts++;A.chat.push(["You",pk(["You call that a bid?","Is that all you've got?","Better luck next time!"])]);
- if(r.ag>.7){A.rv[i]*=1.12;say(r,"Oh, you did NOT just say that. I'm in!")}else{A.rv[i]*=.85;say(r,"Whoa, easy... maybe I'll sit this one out.")}render()}
-const rvPanel=()=>`<div class="c"><b>Leaderboard</b> <span class="mu">👑 = best win rate</span><div class="r mu"><span style="display:flex;gap:8px;align-items:center">${av("You",40,1,kingName()==="You")}<b>You</b></span><span>${S.you.g?"Win rate "+Math.round(S.you.w/S.you.g*100)+"% ("+S.you.w+"/"+S.you.g+")":"No record yet"}${S.you.g<5?" · 5 auctions for crown":""}</span></div>${S.rv.map((r,i)=>`<div class="r mu"><span style="display:flex;gap:8px;align-items:center">${av(r.n,40,A.lead===i?1:A.lead==="you"&&r.ag>.8?2:0,kingName()===r.n)}<span>${r.n} <i>(${r.tr})</i></span></span><span>Win rate ${Math.round(r.w/r.g*100)}% (${r.w}/${r.g})</span></div>`).join("")}</div><div class="c"><b>Chat</b>${A.chat.slice(-8).map(c=>`<div class="bub ${c[0]=="You"?"me":""}">${c[0]=="Announcer"?'<span style="font-size:26px">📢</span>':av(c[0],32,c[0]=="You"?1:0,kingName()===c[0])}<div class="tx"><b>${c[0]}</b><br>${c[1]}</div></div>`).join("")||'<div class="mu">Quiet room...</div>'}</div>`;
-const exCards=()=>EXQ.map((e,i)=>{const v=Math.min(qv(e[2]),e[3]),u=S.ex.includes(i);return`<div class="c"><b>${e[0]} ${u?'<span class="ok">✔ Unlocked</span>':""}</b><div class="mu">${e[1]} · Loot ×${LOC[12+i][2]} + exclusive items (3× value)</div><div>${e[2]=="sales"?fmt(v)+" / "+fmt(e[3]):v+" / "+e[3]}</div><div class="bar"><i style="width:${v/e[3]*100}%"></i></div></div>`}).join("");
+function endA(w){
+ S.you.g++;S.rv.forEach(r=>r.g++);if(w>=0)S.rv[w].w++;
+ const old=A.chat;
+ consumeLuckForRoll();
+ newA();
+ _rollLuck=0;
+ A.chat=old.concat(A.chat);
+ const k=kingName();if(k!==LK){if(LK)A.chat.push(["Announcer","👑 "+k+" takes the crown!"]);LK=k}
+}
+function bid(){const nb=A.bid+A.inc;if(S.money<nb){log="Not enough cash for that bid.";return render()}A.bid=nb;A.lead="you";for(const i of [0,1,2,3].sort(()=>Math.random()-.5)){const r=S.rv[i];if(A.rv[i]>=A.bid+A.inc&&Math.random()<r.ag){A.bid+=A.inc;A.lead=i;A.ctr++;say(r,pk(r.b)+" ("+fmt(A.bid)+")");log="";return render()}}S.rv.forEach((r,i)=>{if(A.rv[i]<A.bid+A.inc&&Math.random()<.4)say(r,pk(r.o))});const nm=A.its.map(x=>x.myst?"❓ "+x.name+" (×"+x.mv.toFixed(1)+")":x.name).join(", "),p=A.bid;S.money-=p;A.its.forEach(x=>{if(A.ap)x.rev=1;markMutOf(x);S.inv.push(x);S.col[x.cid]=1});S.q.wins++;S.you.w++;bump("wins",1);if(A.ctr>=5)S.q.duel++;conf();endA(-1);log=`🏆 Won ${nm} for ${fmt(p)}!`;chk();render()}
+function pass(){let w=typeof A.lead=="number"?A.lead:-1;if(w<0){const m=Math.max(...A.rv),i=A.rv.indexOf(m);if(m>=A.bid)w=i}if(w>=0)say(S.rv[w],pk(S.rv[w].wl));log=w>=0?S.rv[w].n+" took it.":"Nobody took it.";endA(w);newRivals();render()}
+function taunt(){const i=Math.floor(Math.random()*4),r=S.rv[i];S.stats.taunts++;A.chat.push(["You",pk(["You call that a bid?","Is that all you've got?","Better luck next time!"])]);if(r.ag>.7){A.rv[i]*=1.12;say(r,"Oh, you did NOT just say that. I'm in!")}else{A.rv[i]*=.85;say(r,"Whoa, easy... maybe I'll sit this one out.")}render()}
+const rvPanel=()=>`<div class="c"><b>Leaderboard</b> <span class="mu">👑 best win rate</span><div class="r mu"><span style="display:flex;gap:8px;align-items:center">${av("You",40,1,kingName()==="You")}<b>You</b></span><span>${S.you.g?"Win rate "+Math.round(S.you.w/S.you.g*100)+"% ("+S.you.w+"/"+S.you.g+")":"No record yet"}</span></div>${S.rv.map((r,i)=>`<div class="r mu"><span style="display:flex;gap:8px;align-items:center">${av(r.n,40,A.lead===i?1:A.lead==="you"&&r.ag>.8?2:0,kingName()===r.n)}<span>${r.n} <i>(${r.tr})</i></span></span><span>${Math.round(r.w/r.g*100)}% (${r.w}/${r.g})</span></div>`).join("")}</div><div class="c"><b>Chat</b>${A.chat.slice(-8).map(c=>`<div class="bub ${c[0]=="You"?"me":""}">${c[0]=="Announcer"?'<span style="font-size:26px">📢</span>':av(c[0],32,c[0]=="You"?1:0,kingName()===c[0])}<div class="tx"><b>${c[0]}</b><br>${c[1]}</div></div>`).join("")||'<div class="mu">Quiet room...</div>'}</div>`;
+const exCards=()=>EXQ.map((e,i)=>{const v=Math.min(qv(e[2]),e[3]),u=S.ex.includes(i);return`<div class="c"><b>${e[0]} ${u?'<span class="ok">✔</span>':""}</b><div class="mu">${e[1]} · Loot ×${LOC[12+i][2]} + exclusives (3× value)</div><div>${e[2]=="sales"?fmt(v)+" / "+fmt(e[3]):v+" / "+e[3]}</div><div class="bar"><i style="width:${v/e[3]*100}%"></i></div></div>`}).join("");
 function auctionView(){
  if(!A)newA();
  const vt=A.its.filter(x=>A.ap||!x.myst).reduce((a,x)=>a+x.v,0),lo=vt*(1-sp()*(1-A.off)/2),hi=vt*(1+sp()*(1+A.off)/2);
- const items=A.its.map(x=>{
-  if(x.myst&&!A.ap)return`<div class="au-iten myst" style="border-left-color:var(--ac)"><div class="r"><b>❓ Mystery item</b><span class="tag">???</span></div></div>`;
-  return`<div class="au-iten" style="border-left-color:${R[x.r][2]}"><div class="r"><b>${x.name}</b><span>${tag(x)}</span></div></div>`}).join("");
+ const items=A.its.map(x=>{if(x.myst&&!A.ap)return`<div class="au-iten myst" style="border-left-color:var(--ac)"><div class="r"><b>❓ Mystery item</b><span class="tag">???</span></div></div>`;return`<div class="au-iten" style="border-left-color:${R[x.r][2]}"><div class="r"><b>${x.name}</b><span>${tag(x)}</span></div></div>`}).join("");
+ const ac=appraiseCost();
  return`<div class="c" style="background:linear-gradient(135deg,var(--card) 0%,var(--bg) 120%)">
   <div class="r"><div class="big"><span class="fl">📦</span> Crate · ${A.its.length} item${A.its.length>1?"s":""}</div><span class="mu">${LOC[S.loc][0]} · loot ×${LOC[S.loc][2]}</span></div>
   <div style="margin:8px 0">${items}</div>
   <p style="margin:6px 0">Estimated value: <b>${A.ap?fmt(A.T)+" (exact)":fmt(lo)+" – "+fmt(hi)}</b></p>
   <div class="r"><div>Current bid: <span class="big">${fmt(A.bid)}</span> <span class="mu">${typeof A.lead=="number"?"("+S.rv[A.lead].n+" leads)":""}</span></div></div>
-  <div class="r" style="margin-top:10px;gap:6px"><button class="p" onclick="bid()">Bid ${fmt(A.bid+A.inc)}</button><button onclick="appraise()" ${A.ap?"disabled":""}>Appraise (${fmt(Math.max(10,A.t*.05*(1-AB().appraise/100)))})</button><button onclick="taunt()">💬 Taunt</button><button onclick="pass()">Pass</button></div>
+  <div class="r" style="margin-top:10px;gap:6px"><button class="p" onclick="bid()">Bid ${fmt(A.bid+A.inc)}</button><button onclick="appraise()" ${A.ap||S.money<ac?"disabled":""} title="Costs 6.66% of your current cash">Appraise (${fmt(ac)})</button><button onclick="taunt()">💬 Taunt</button><button onclick="pass()">Pass</button></div>
   <div id="log" style="margin-top:8px">${log}</div></div>`+rvPanel()}
-
 function render(){
+ if(screen!=="game")return;
  checkResets();invalidateAch();checkAch();
  $("#m").innerHTML=fmt(S.money)+" "+S.art.map(i=>ARTS[i][1]).join("");
  const mm=$("#m");mm.classList.remove("pp");if(S.money!=pm&&pm>=0){void mm.offsetWidth;mm.classList.add("pp")}pm=S.money;
- $("#sub").innerHTML=av("You",34,1,kingName()==="You")+" "+`${LOC[S.loc][0]} · Rebirths ${S.reb} (sell ×${rm().toFixed(2)}) · Lifetime sales ${fmt(S.q.sales)} · 🏆 ${(S.ach||[]).length}/${ACH.length}`;
+ const luckNote=S.pendingLuck?` · <span style="color:var(--ok);font-weight:700">🍀 ${S.pendingLuck}× luck armed</span>`:"";
+ $("#sub").innerHTML=av("You",34,1,kingName()==="You")+" "+`${LOC[S.loc][0]} · Rebirths ${S.reb} (sell ×${rm().toFixed(2)}, up cap ${upCap()}) · Lifetime ${fmt(S.q.sales)} · 🏆 ${(S.ach||[]).length}/${ACH.length}`+luckNote;
  const crateTot=S.crates.reduce((a,b)=>a+b,0),rwN=rwClaimable(),achTot=(S.ach||[]).length;
- $("#tabs").innerHTML=[["auction","Auction"],["inv","Inventory ("+S.inv.length+")"],["crate","Crates ("+crateTot+")"],["rw","Rewards"+(rwN?" ("+rwN+")":"")],["up","Upgrades"],["loc","Locations"],["art","Artifacts ("+S.art.length+"/3)"],["ach","🏆 Ach ("+achTot+"/"+ACH.length+")"],["idx","Index ("+Object.keys(S.col).length+"/"+(ALL.length+EXC_ITEMS.length)+")"],["quest","Quests & Rebirth"]].map(t=>`<button class="${tab==t[0]?"on":""}" onclick="setTab('${t[0]}')">${t[1]}</button>`).join("");
+ $("#tabs").innerHTML=[["auction","Auction"],["inv","Inventory ("+S.inv.length+")"],["crate","Crates ("+crateTot+")"],["bm","🕶️ Black Market"],["rw","Rewards"+(rwN?" ("+rwN+")":"")],["up","Upgrades"],["loc","Locations"],["art","Artifacts ("+S.art.length+"/3)"],["ach","🏆 Ach ("+achTot+"/"+ACH.length+")"],["idx","Index ("+Object.keys(S.col).length+"/"+(ALL.length+EXC_ITEMS.length)+")"],["quest","Quests"]].map(t=>`<button class="${tab==t[0]?"on":""}" onclick="setTab('${t[0]}')">${t[1]}</button>`).join("");
  let h="";
  if(tab=="auction")h=auctionView();
  if(tab=="inv"){const sellable=S.inv.filter(it=>!(it.myst&&!it.rev));
-  h=`<div class="r" style="margin-bottom:8px"><span class="mu">Multiplier breakdown shows base, mutation, size, location, weight, level, tongue, rebirth, artifact & achievement. Mystery items must be revealed first.</span><button class="p" onclick="sellAll()" ${sellable.length?"":"disabled"}>Sell all 80% (${fmt(sellable.reduce((a,i)=>a+price(i)*.8,0))})</button></div>`+
+  h=`<div class="r" style="margin-bottom:8px"><span class="mu">Multiplier breakdown shows base, mutations, size, location, weight, level, tongue, rebirth, artifact & achievement.</span><button class="p" onclick="sellAll()" ${sellable.length?"":"disabled"}>Sell all 80% (${fmt(sellable.reduce((a,i)=>a+price(i)*.8,0))})</button></div>`+
   (S.inv.length?[...S.inv].sort((a,b)=>(a.myst&&!a.rev?1e18:price(b))-(b.myst&&!b.rev?1e18:price(a))).slice(0,60).map(it=>{
-   if(it.myst&&!it.rev)return`<div class="c"><div class="r"><b>❓ Mystery Item</b><span class="tag">???</span></div><div class="mu">${it.wt} kg · contents hidden</div><div class="r" style="margin-top:6px"><b class="mu">Value ???</b><button class="p" onclick="revealItem(${it.id})">🔓 Reveal (spin)</button></div></div>`;
+   if(it.myst&&!it.rev)return`<div class="c"><div class="r"><b>❓ Mystery Item</b><span class="tag">???</span></div><div class="mu">${it.wt} kg · hidden</div><div class="r" style="margin-top:6px"><b class="mu">Value ???</b><button class="p" onclick="revealItem(${it.id})">🔓 Reveal (spin)</button></div></div>`;
    const c=Math.round(it.v*.2*Math.pow(1.3,it.lvl)*(1-AB().upgrade/100));
-   return`<div class="c"><div class="r"><b>${it.name}</b>${tag(it)}</div><div class="mu">${it.wt} kg · Level ${it.lvl} · ${lm(it.lvl).toFixed(2)}x → ${it.lvl>=15?"MAX":lm(it.lvl+1).toFixed(2)+"x"}</div>${multView(it)}<div class="r" style="margin-top:6px"><b class="ok">${fmt(price(it))}${it.lvl<15?` → ${fmt(price(it)/lm(it.lvl)*lm(it.lvl+1))}`:""}</b><span><button onclick="upItem(${it.id})" ${it.lvl>=15||S.money<c?"disabled":""}>Upgrade ${it.lvl>=15?"":fmt(c)}</button> <button onclick="offers(${it.id})">Sell</button> <button onclick="openShow(${it.id})">🎤 Show</button></span></div></div>`}).join(""):`<div class="c mu">Nothing yet. Win an auction or open a crate!</div>`)}
+   return`<div class="c"><div class="r"><b>${it.name}</b>${tag(it)}</div><div class="mu">${it.wt} kg · Level ${it.lvl} · ${lm(it.lvl).toFixed(2)}x → ${it.lvl>=15?"MAX":lm(it.lvl+1).toFixed(2)+"x"}</div>${multView(it)}<div class="r" style="margin-top:6px"><b class="ok">${fmt(price(it))}${it.lvl<15?` → ${fmt(price(it)/lm(it.lvl)*lm(it.lvl+1))}`:""}</b><span><button onclick="upItem(${it.id})" ${it.lvl>=15||S.money<c?"disabled":""}>Upgrade ${it.lvl>=15?"":fmt(c)}</button> <button onclick="offers(${it.id})">Sell</button> <button onclick="openShow(${it.id})">🎤</button></span></div></div>`}).join(""):`<div class="c mu">Nothing yet. Win an auction or open a crate!</div>`)}
  if(tab=="crate")h=crateView();
+ if(tab=="bm")h=blackMarketView();
  if(tab=="rw")h=rwView();
  if(tab=="ach")h=achView();
- if(tab=="up"){h=UP.map((u,i)=>{const l=S.up[i],c=Math.round(u[2]*Math.pow(1.9,l)*(1-AB().upgrade/100));return`<div class="c"><div class="r"><div><b>${u[0]}</b> <span class="mu">Lv ${l}/10</span><div class="mu">${u[1]}</div></div><button onclick="upBiz(${i})" ${l>=10||S.money<c?"disabled":""}>${l>=10?"MAX":"Upgrade "+fmt(c)}</button></div><div>${um(i).toFixed(2)}x → <b>${l>=10?"MAX":(1+.35*(l+1)).toFixed(2)+"x"}</b></div></div>`}).join("")}
+ if(tab=="up"){const cap=upCap();
+  h=`<div class="c"><div class="r"><b>Upgrade Cap</b><span class="big">Lv ${cap}</span></div><div class="mu">+10 cap per rebirth (current: ${S.reb} rebirth${S.reb===1?"":"s"}). Rebirth to raise the cap.</div></div>`+
+   UP.map((u,i)=>{const l=S.up[i],c=Math.round(u[2]*Math.pow(1.9,l)*(1-AB().upgrade/100));return`<div class="c"><div class="r"><div><b>${u[0]}</b> <span class="mu">Lv ${l}/${cap}</span><div class="mu">${u[1]}</div></div><button onclick="upBiz(${i})" ${l>=cap||S.money<c?"disabled":""}>${l>=cap?"MAX":"Upgrade "+fmt(c)}</button></div><div>${um(i).toFixed(2)}x → <b>${l>=cap?"MAX":(1+.35*(l+1)).toFixed(2)+"x"}</b></div></div>`}).join("")}
  if(tab=="loc"){h=LOC.map((l,i)=>{const u=S.unl.includes(i),vipL=i>10;return`<div class="c"><div class="r"><div><b>${l[0]}</b><div class="mu">Loot ×${l[2]} · ${vipL?(u?"Unlocked":i==11?"Finish all 5 VIP quests":"Quest: "+EXQ[i-12][1]):(u?"Unlocked":fmt(l[1]))}</div></div>${u?`<button class="${S.loc==i?"on":""}" onclick="go(${i})">${S.loc==i?"Here":"Travel"}</button>`:`<button onclick="buyLoc(${i})" ${vipL||S.money<l[1]?"disabled":""}>${vipL?"Locked":"Buy"}</button>`}</div></div>`}).join("")}
- if(tab=="quest"){h=questBlock("d")+questBlock("w")+questBlock("m")+`<div class="c"><b>Obsidian VIP Sanctum Quests</b> ${S.vip?'<span class="ok">✔ Unlocked</span>':""}`+QT.map(q=>{const v=Math.min(S.q[q[1]],q[2]);return`<div style="margin-top:8px">${q[0]} <span class="mu">${q[1]=="sales"?fmt(v)+" / "+fmt(q[2]):v+" / "+q[2]}</span><div class="bar"><i style="width:${v/q[2]*100}%"></i></div></div>`}).join("")+`</div>
-  <h3 style="margin:14px 0 6px">Exclusive Locations (super hard)</h3>${exCards()}<div class="c"><b>Rebirth</b><div class="mu">Run sales ${fmt(S.run)} / ${fmt(rbCost())}. Resets cash, items, upgrades &amp; locations. +50% permanent sell bonus. Quests, crates, achievements &amp; rewards are kept.</div><div class="bar"><i style="width:${Math.min(1,S.run/rbCost())*100}%"></i></div><button class="p" style="margin-top:8px" onclick="rebirth()" ${S.run>=rbCost()?"":"disabled"}>Rebirth</button> <button onclick="if(confirm('Wipe all progress?')){S=def();A=null;invalidateAch();render()}">Hard reset</button></div>`}
+ if(tab=="quest"){h=questBlock("d")+questBlock("w")+questBlock("m")+`<div class="c"><b>Obsidian VIP Sanctum</b> ${S.vip?'<span class="ok">✔ Unlocked</span>':""}`+QT.map(q=>{const v=Math.min(S.q[q[1]],q[2]);return`<div style="margin-top:8px">${q[0]} <span class="mu">${q[1]=="sales"?fmt(v)+" / "+fmt(q[2]):v+" / "+q[2]}</span><div class="bar"><i style="width:${v/q[2]*100}%"></i></div></div>`}).join("")+`</div>
+  <h3 style="margin:14px 0 6px">Exclusive Locations</h3>${exCards()}<div class="c"><b>Rebirth</b><div class="mu">Run sales ${fmt(S.run)} / ${fmt(rbCost())}. +50% permanent sell bonus, +10 upgrade cap. Quests, crates, achievements, black market &amp; rewards kept.</div><div class="bar"><i style="width:${Math.min(1,S.run/rbCost())*100}%"></i></div><button class="p" style="margin-top:8px" onclick="rebirth()" ${S.run>=rbCost()?"":"disabled"}>Rebirth (→ cap ${upCap()+10})</button> <button onclick="if(confirm('Wipe all progress?')){S=def();A=null;invalidateAch();render()}">Hard reset</button></div>`}
  if(tab=="idx")h=idxView();if(tab=="art")h=artView();
  $("#v").innerHTML=h;save();
 }
-render();
+
+/* ============ MENU & CODES ============ */
+function showMenu(){screen='menu';document.getElementById('menu-view').style.display='';document.getElementById('game-view').style.display='none';updateMenuStats()}
+function showGame(){screen='game';document.getElementById('menu-view').style.display='none';document.getElementById('game-view').style.display='';render()}
+function updateMenuStats(){const el=document.getElementById('menu-stats');if(!el)return;el.innerHTML=`<span>💰 <b>${fmt(S.money)}</b></span><span>📊 <b>${fmt(S.q.sales)}</b> lifetime</span><span>♻️ <b>${S.reb}</b> rebirth${S.reb===1?'':'s'}</span><span>🏆 <b>${(S.ach||[]).length}</b>/${ACH.length}</span>`}
+function refreshCodeList(){const list=document.getElementById('codeList');if(!list)return;list.innerHTML=Object.entries(CODES).map(([code,info])=>{const used=(S.codes||[]).includes(code);return`<div class="c" style="padding:10px;margin:4px 0;box-shadow:none;${used?'opacity:.5':''}"><div class="r"><b>${code}</b><span class="tag" style="color:${used?'var(--mu)':'var(--ok)'}">${used?'✔ Redeemed':'Available'}</span></div><div class="mu" style="font-size:12px;margin-top:4px">${info.label}${info.desc?' · '+info.desc:''}</div></div>`}).join('')}
+function showCodes(){const existing=document.getElementById('codes-m');if(existing)existing.remove();const d=document.createElement('div');d.id='codes-m';d.style.cssText='position:fixed;inset:0;z-index:98;background:rgba(0,0,0,.7);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:12px';d.innerHTML=`<div class="c" style="width:min(480px,100%);max-height:88vh;overflow:auto;margin:0"><div class="r"><b>🎁 Redeem Codes</b><button onclick="document.getElementById('codes-m').remove()" style="padding:4px 10px">✕</button></div><div class="mu" style="margin-top:6px">Follow <b style="color:var(--ac)">@Zaiaent</b> on Instagram for more codes!</div><div style="margin-top:12px;display:flex;gap:6px"><input id="codeInput" placeholder="Enter code..." style="flex:1;font:inherit;padding:8px 12px;border:2px solid var(--bd2);border-radius:10px;background:var(--card);color:var(--tx)" onkeydown="if(event.key==='Enter')document.getElementById('redeemBtn').click()"><button class="p" id="redeemBtn" onclick="redeemCode(document.getElementById('codeInput').value)">Redeem</button></div><div id="codeMsg" class="mu" style="margin-top:8px;min-height:20px"></div><div class="mu" style="margin-top:12px;font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.5px">All codes</div><div id="codeList" style="margin-top:6px"></div></div>`;document.body.appendChild(d);refreshCodeList()}
+function redeemCode(code){const msg=document.getElementById('codeMsg');if(!code||!code.trim()){if(msg){msg.textContent='Enter a code first.';msg.style.color='var(--bad)'}return}const key=code.trim().toUpperCase();if(!S.codes)S.codes=[];if(S.codes.includes(key)){if(msg){msg.textContent='This code has already been redeemed.';msg.style.color='var(--bad)'}return}const info=CODES[key];if(!info){if(msg){msg.textContent='Invalid code. Double-check your spelling.';msg.style.color='var(--bad)'}return}S.codes.push(key);if(info.amount)S.money+=info.amount;if(info.crates)Object.entries(info.crates).forEach(([t,n])=>{S.crates[t]=(S.crates[t]||0)+n});save();if(msg){msg.textContent='✓ Redeemed: '+info.label+'!';msg.style.color='var(--ok)'}toast('🎁 Code redeemed: '+info.label);const input=document.getElementById('codeInput');if(input)input.value='';refreshCodeList();if(screen==='game')render();if(screen==='menu')updateMenuStats()}
+
+showMenu();
 </script></body></html>
